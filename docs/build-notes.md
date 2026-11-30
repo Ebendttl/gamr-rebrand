@@ -23,13 +23,13 @@ Source of truth: `reference-kit/reference/gamr-rebrand-site.html` (all 8 pages, 
 | `#insights` | `/insights` | – |
 | `#contact` | `/contact` | – |
 
-Link rewrites: "Start Your Pitch" → `/contact?intent=pitch`; "Hire Talent" → `/contact?intent=hire`; "Join the Waitlist" / "Get Notified" → `/contact?intent=lab`; every "Brief Us" → `/for-brands#brief`.
+Link rewrites: "Start Your Pitch" → `/publishing/pitch` (multi-step pitch form); "Hire Talent" → `/contact?intent=hire`; "Join the Waitlist" / "Get Notified" → `/contact?intent=lab`; every "Brief Us" → `/for-brands#brief`.
 
 ## Pages and sections (in order)
 
 ### Home `/`
-1. Hero (grid bg): eyebrow "Gamr Games & Publishing", H1 "Games from Africa. / Played everywhere.", lead, buttons (Explore Our Games, Pitch a Game), text link "Building for a brand? Brief Us →", hero video figure + caption.
-2. Trusted by industry leaders: label + LogoMarquee (9 logos, duplicated, 38 s).
+1. Hero carousel (review fixes, replaces the mockup's hero + video): 4 full-bleed slides (Games, Publishing, Gamr Lab, For Brands · Esports), each with eyebrow, H1-style headline, one line of copy and two CTAs; arrows, dots, swipe, arrow keys, pause/play, 6 s autoplay (none under reduced motion). The Build Africa on Roblox video moved to `/lab#programmes`.
+2. Trusted by industry leaders: label + LogoMarquee (9 logos, no captions, optical heights ~28 px desktop / 22 px mobile, 38 s).
 3. "One company — How we work.": SectionHeading + 4 cards (`rg4`) with icon, mono tag, H3, copy, text link.
 4. QuoteBlock (bg-alt): Eniola Edun quote.
 5. "Our games — A growing library.": SectionHeading + 3 game cards (`rg3`).

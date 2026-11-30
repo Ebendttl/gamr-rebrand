@@ -32,8 +32,8 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Legal",
     links: [
-      { label: "Privacy", href: "/contact" },
-      { label: "Terms", href: "/contact" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
       { label: "Instagram", href: "https://www.instagram.com/gamrhq/" },
     ],
   },

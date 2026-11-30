@@ -243,7 +243,7 @@ export default function PublishingPage() {
               A short multi-step form. Have these ready before you start; your pitch goes straight to the publishing team.
             </p>
             <div>
-              <Button href="/contact?intent=pitch" variant="white">
+              <Button href="/publishing/pitch" variant="white">
                 Start Your Pitch
               </Button>
             </div>

@@ -18,6 +18,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { TextLink } from "@/components/TextLink";
 import { Timeline, type TimelineStep } from "@/components/Timeline";
 import { img, type ImageSrc } from "@/lib/images";
+import { storyHref } from "@/lib/stories";
 
 type IconCard = { icon: IconName; title: string; text: string };
 
@@ -45,9 +46,10 @@ const STEPS: TimelineStep[] = [
   { icon: "chart", title: "Measure", text: "Report against the brief.", label: "Report" },
 ];
 
-const CASES: { client: string; src: ImageSrc; alt: string; rows: Row[] }[] = [
+const CASES: { client: string; slug: string; src: ImageSrc; alt: string; rows: Row[] }[] = [
   {
     client: "Spotify",
+    slug: "spotify-gamr-music-meets-gaming",
     src: img.spotifyCase,
     alt: "Spotify campaign",
     rows: [
@@ -65,6 +67,7 @@ const CASES: { client: string; src: ImageSrc; alt: string; rows: Row[] }[] = [
   },
   {
     client: "Prime Hydration",
+    slug: "prime-hydration-nigeria-launch",
     src: img.caseHero,
     alt: "Prime Hydration campaign",
     rows: [
@@ -127,7 +130,7 @@ export default function ForBrandsPage() {
                 <p className="m-0 max-w-[420px] text-[16px] leading-[1.6] text-muted">{o.text}</p>
                 <div>
                   <Button href="/for-brands#brief" variant="ghost" size="sm">
-                    Learn More
+                    Brief Us
                   </Button>
                 </div>
               </div>
@@ -182,14 +185,14 @@ export default function ForBrandsPage() {
                 <RowList rows={c.rows} />
                 <Mono size={10}>Results as published by Gamr</Mono>
                 <div>
-                  <TextLink href="/insights">Read the case study →</TextLink>
+                  <TextLink href={storyHref(c.slug)}>Read the case study →</TextLink>
                 </div>
               </div>
             </article>
           ))}
         </div>
         <div className="mt-7">
-          <TextLink href="/insights">View all case studies →</TextLink>
+          <TextLink href="/insights?type=case-studies">View all case studies →</TextLink>
         </div>
       </Section>
 

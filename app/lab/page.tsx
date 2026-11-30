@@ -7,6 +7,7 @@ import { CardTitle } from "@/components/CardTitle";
 import { Eyebrow } from "@/components/Eyebrow";
 import { HeroLead, HeroTitle } from "@/components/Heading";
 import { HeroImage } from "@/components/HeroImage";
+import { HeroVideo } from "@/components/HeroVideo";
 import type { IconName } from "@/components/Icon";
 import { IconBox } from "@/components/IconBox";
 import { ImageBlock } from "@/components/ImageBlock";
@@ -174,7 +175,7 @@ export default function LabPage() {
 
       <Section tone="alt" id="programmes">
         <SectionHeading eyebrow="Programmes" title="Open, opening soon and closed." lead="Know exactly when to apply." />
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[repeat(3,minmax(0,1fr))_200px]">
           {PROGRAMMES.map((p) => (
             <article key={p.title} className="flex flex-col gap-4.5 border border-line bg-surface p-7">
               <Badge tone={p.tone}>{p.status}</Badge>
@@ -187,6 +188,19 @@ export default function LabPage() {
               </div>
             </article>
           ))}
+          {/* Sits beside the Build Africa on Roblox card (last programme). */}
+          <figure className="m-0 flex flex-col items-center gap-3 md:items-stretch">
+            <div className="aspect-[368/656] w-[min(220px,60vw)] overflow-hidden border-2 border-line-strong bg-black md:w-full md:max-w-[220px] lg:max-w-none">
+              <HeroVideo
+                src="/assets/video/build-africa-on-roblox.mp4"
+                poster="/assets/video/build-africa-on-roblox-poster.jpg"
+                label="Gamr Studios introduces Build Africa on Roblox"
+              />
+            </div>
+            <figcaption>
+              <Mono size={10}>Gamr Studios · Build Africa on Roblox</Mono>
+            </figcaption>
+          </figure>
         </div>
       </Section>
 

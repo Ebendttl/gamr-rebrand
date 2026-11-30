@@ -1,5 +1,4 @@
 import { pageMetadata } from "@/lib/site";
-import Link from "next/link";
 import { Badge, type BadgeTone } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { ButtonGroup } from "@/components/ButtonGroup";
@@ -7,8 +6,8 @@ import { Card } from "@/components/Card";
 import { CardTitle } from "@/components/CardTitle";
 import { DoorPanel } from "@/components/DoorPanel";
 import { Eyebrow } from "@/components/Eyebrow";
-import { Body, H2, HeroLead, HeroTitle } from "@/components/Heading";
-import { HeroVideo } from "@/components/HeroVideo";
+import { Body, H2 } from "@/components/Heading";
+import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
 import { Icon, type IconName } from "@/components/Icon";
 import { IconBox } from "@/components/IconBox";
 import { ImageBlock } from "@/components/ImageBlock";
@@ -19,26 +18,70 @@ import { QuoteBlock } from "@/components/QuoteBlock";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Stat } from "@/components/Stat";
+import { StoryCard } from "@/components/StoryCard";
 import { TextLink } from "@/components/TextLink";
 import { img, type ImageSrc } from "@/lib/images";
+import { STORIES } from "@/lib/stories";
 
 const LOGOS: Logo[] = [
-  { name: "Google", src: "/assets/logos/google-white.png", width: 94, height: 96, displayHeight: 30, label: "2022 Black Founders Fund" },
-  { name: "Techstars", src: "/assets/logos/techstars-white.png", width: 533, height: 96, displayHeight: 24, label: "2023 accelerator" },
-  { name: "Logitech", src: "/assets/logos/logitech-white.png", width: 320, height: 96, displayHeight: 28, label: "Gamr X 2023 sponsor" },
+  { name: "Google", src: "/assets/logos/google-white.png", width: 94, height: 96 },
+  { name: "Techstars", src: "/assets/logos/techstars-white.png", width: 533, height: 96 },
+  { name: "Logitech", src: "/assets/logos/logitech-white.png", width: 320, height: 96 },
+  { name: "Ballantine’s", src: "/assets/logos/ballantines-white.png", width: 388, height: 96 },
+  { name: "Spotify", src: "/assets/logos/spotify-white.png", width: 257, height: 82 },
+  { name: "Lenovo", src: "/assets/logos/lenovo-white.png", width: 384, height: 96 },
+  { name: "Carven", src: "/assets/logos/carven-white.png", width: 438, height: 96 },
+  { name: "Nivea", src: "/assets/logos/nivea-white.png", width: 96, height: 96 },
+  { name: "Golden Penny", src: "/assets/logos/goldenpenny-white.png", width: 61, height: 96 },
+];
+
+const SLIDES: HeroSlide[] = [
   {
-    name: "Ballantine’s",
-    src: "/assets/logos/ballantines-white.png",
-    width: 388,
-    height: 96,
-    displayHeight: 28,
-    label: "Gamr X 2023 sponsor",
+    name: "Games",
+    eyebrow: "Gamr Games & Publishing",
+    line1: "Games from Africa.",
+    line2: "Played everywhere.",
+    copy: "Gamr creates original games and selectively partners with African studios to fund, finish, launch and grow distinctive titles.",
+    primary: { label: "Explore Our Games", href: "/games" },
+    secondary: { label: "Pitch a Game", href: "/publishing#pitch" },
+    src: img.afro,
+    position: "70% center",
+    imageLabel: "Illustration",
   },
-  { name: "Spotify", src: "/assets/logos/spotify-white.png", width: 257, height: 82, displayHeight: 28, label: "2024 campaign" },
-  { name: "Lenovo", src: "/assets/logos/lenovo-white.png", width: 384, height: 96, displayHeight: 24, label: "Ecosystem partner" },
-  { name: "Carven", src: "/assets/logos/carven-white.png", width: 438, height: 96, displayHeight: 24, label: "Venue partner" },
-  { name: "Nivea", src: "/assets/logos/nivea-white.png", width: 96, height: 96, displayHeight: 34, label: "Brand partner" },
-  { name: "Golden Penny", src: "/assets/logos/goldenpenny-white.png", width: 61, height: 96, displayHeight: 38, label: "Brand partner" },
+  {
+    name: "Publishing",
+    eyebrow: "Publishing",
+    line1: "Built in Africa.",
+    line2: "Ready for the world.",
+    copy: "Gamr helps African studios fund, finish, launch and grow their games.",
+    primary: { label: "Pitch a Game", href: "/publishing#pitch" },
+    secondary: { label: "Our Criteria", href: "/publishing#criteria" },
+    src: img.crossroads,
+    position: "65% center",
+    imageLabel: "Concept illustration",
+  },
+  {
+    name: "Gamr Lab",
+    eyebrow: "Gamr Lab",
+    line1: "Turn players",
+    line2: "into builders.",
+    copy: "Practical programmes that take people from playing games to building them.",
+    primary: { label: "Explore Programmes", href: "/lab#programmes" },
+    secondary: { label: "Partner With the Lab", href: "/lab#partner" },
+    src: img.labDesk,
+    position: "62% 45%",
+  },
+  {
+    name: "For Brands · Esports",
+    eyebrow: "For Brands · Esports",
+    line1: "Help your brand",
+    line2: "belong in gaming.",
+    copy: "Strategy, playable experiences, creators, esports and live activation.",
+    primary: { label: "Brief Us", href: "/for-brands#brief" },
+    secondary: { label: "View Case Studies", href: "/for-brands#work" },
+    src: img.esports,
+    position: "55% 45%",
+  },
 ];
 
 const PARTS: { icon: IconName; tag: string; title: string; text: string; link: string; href: string }[] = [
@@ -147,11 +190,8 @@ const CAPABILITIES: { icon: IconName; title: string; text: string }[] = [
   { icon: "chart", title: "Measurement", text: "Reporting against the objectives you set." },
 ];
 
-const STORIES: { kind: string; title: string; date: string; src: ImageSrc }[] = [
-  { kind: "Case study", title: "Spotify × Gamr: where music meets gaming", date: "10 Aug 2026", src: img.spotifyCase },
-  { kind: "Case study", title: "Launching Prime Hydration to Nigeria’s gamers", date: "9 Aug 2026", src: img.caseHero },
-  { kind: "Game launch", title: "My City Life: New York is live on web", date: "Oct 2026", src: img.mcl1 },
-];
+/** Latest three stories on the home page. */
+const HOME_STORIES = STORIES.slice(0, 3);
 
 export const metadata = {
   ...pageMetadata(
@@ -165,38 +205,7 @@ export const metadata = {
 export default function HomePage() {
   return (
     <PageShell active="home">
-      <section className="bg-black bg-grid">
-        <div className="mx-auto box-border flex min-h-[760px] max-w-[1280px] flex-wrap items-center gap-x-16 gap-y-12 px-[clamp(20px,5cqw,80px)] py-[72px]">
-          <div className="flex flex-[1_1_560px] flex-col gap-7">
-            <Eyebrow>Gamr Games &amp; Publishing</Eyebrow>
-            <HeroTitle line1="Games from Africa." line2="Played everywhere." />
-            <HeroLead>
-              Gamr creates original games and selectively partners with African studios to fund, finish, launch and grow distinctive titles.
-            </HeroLead>
-            <ButtonGroup>
-              <Button href="/games">Explore Our Games</Button>
-              <Button href="/publishing#pitch" variant="ghost">
-                Pitch a Game
-              </Button>
-            </ButtonGroup>
-            <div>
-              <TextLink href="/for-brands#brief">Building for a brand? Brief Us →</TextLink>
-            </div>
-          </div>
-          <figure className="m-0 flex flex-[1_1_100%] flex-col items-center gap-3.5 md:flex-[0_0_300px] md:items-stretch">
-            <div className="aspect-[368/656] w-[min(260px,70vw)] overflow-hidden border-2 border-line-strong bg-white md:w-[300px]">
-              <HeroVideo
-                src="/assets/video/build-africa-on-roblox.mp4"
-                poster="/assets/video/build-africa-on-roblox-poster.jpg"
-                label="Gamr Studios introduces Build Africa on Roblox"
-              />
-            </div>
-            <figcaption>
-              <Mono size={10}>Gamr Studios · Build Africa on Roblox</Mono>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
+      <HeroCarousel slides={SLIDES} label="Gamr highlights" />
 
       <section className="border-t border-line bg-black" aria-label="Trusted by industry leaders">
         <div className="mx-auto box-border flex max-w-[1280px] flex-wrap items-center gap-x-12 gap-y-6 px-[clamp(20px,5cqw,80px)] py-10">
@@ -375,15 +384,8 @@ export default function HomePage() {
       <Section tone="alt">
         <SectionHeading eyebrow="Insights" title="Case studies, articles and game launches." />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {STORIES.map((s) => (
-            <Link key={s.title} className="flex flex-col border border-line bg-surface" href="/insights">
-              <ImageBlock src={s.src} alt={s.title} sizes="(min-width: 761px) 33vw, 100vw" className="border-b border-line md:h-[200px]" />
-              <div className="flex flex-col gap-3 p-6">
-                <Mono tone="blue">{s.kind}</Mono>
-                <CardTitle size={20}>{s.title}</CardTitle>
-                <Mono>{s.date}</Mono>
-              </div>
-            </Link>
+          {HOME_STORIES.map((s) => (
+            <StoryCard key={s.slug} story={s} />
           ))}
         </div>
         <div className="mt-7">

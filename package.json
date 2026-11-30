@@ -11,7 +11,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "visual-check": "tsx scripts/visual-check.ts"
+    "visual-check": "tsx scripts/visual-check.ts",
+    "review-shots": "tsx scripts/review-shots.ts",
+    "form-check": "tsx scripts/form-check.ts",
+    "link-check": "tsx scripts/link-check.ts"
   },
   "dependencies": {
     "next": "16.4.6",

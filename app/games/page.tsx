@@ -26,8 +26,6 @@ const SLATE: SlateGame[] = [
   { title: "AfroDrive", src: img.afro, status: "Live on Roblox", tone: "live" },
   { title: "My City Life", src: img.mcl1, status: "Live on web", tone: "live" },
   { title: "Crossroads", src: img.crossroads, status: "In development", tone: "dev" },
-  { title: "Unannounced", src: img.teaser, status: "In development", tone: "dev" },
-  { title: "Unannounced", src: img.teaser, status: "Coming soon", tone: "live" },
 ];
 
 type Tile = { title: string; src: ImageSrc; alt: string; status: string; tone: BadgeTone; text: string; meta: string };
@@ -63,24 +61,6 @@ const NEXT: Tile[] = [
     text: "A narrative game of decision-based storytelling, drawn from the lives of young Nigerians.",
     meta: "A Gamr Original · Concept illustration · No release date",
   },
-  {
-    title: "Unannounced",
-    src: img.teaser,
-    alt: "Unannounced",
-    status: "In development",
-    tone: "dev",
-    text: "A new Gamr Original in production. More soon.",
-    meta: "Platform to be announced",
-  },
-  {
-    title: "Unannounced",
-    src: img.teaser,
-    alt: "Unannounced",
-    status: "Coming soon",
-    tone: "live",
-    text: "Another Gamr Original on the way. Watch this space.",
-    meta: "Platform to be announced",
-  },
 ];
 
 const STAGES = ["Concept & story", "Game design & mechanics", "Development & coding", "Testing & feedback", "Launch & growth"];
@@ -104,6 +84,24 @@ const MAKE: { icon: IconName; title: string; text: string }[] = [
     text: "Small teams, short production sprints and early playtests with real players, so every title ships, learns and improves.",
   },
 ];
+
+/** "Could your game be next?" card: closes the library and the in-development row. */
+function PitchCard() {
+  return (
+    <Link className="box-border flex min-h-[420px] flex-col justify-between gap-6 border border-blue bg-blue p-8" href="/publishing#pitch">
+      <Icon name="rocket" size={40} className="block flex-none text-white" />
+      <div className="flex flex-col gap-3.5">
+        <div className="text-[length:clamp(28px,2.8cqw,40px)] leading-[0.95] font-black tracking-[-0.04em] text-white uppercase">
+          Could your game be next?
+        </div>
+        <p className="m-0 max-w-[360px] text-[15px] leading-[1.6] text-white">
+          Gamr selectively publishes games from African studios with a playable build.
+        </p>
+        <span className="text-[13px] font-bold tracking-[0.14em] text-white uppercase">Pitch a game →</span>
+      </div>
+    </Link>
+  );
+}
 
 function GameTile({ tile }: { tile: Tile }) {
   return (
@@ -238,21 +236,7 @@ export default function GamesPage() {
           {LIBRARY.map((t) => (
             <GameTile key={t.title} tile={t} />
           ))}
-          <Link
-            className="box-border flex min-h-[420px] flex-col justify-between gap-6 border border-blue bg-blue p-8"
-            href="/publishing#pitch"
-          >
-            <Icon name="rocket" size={40} className="block flex-none text-white" />
-            <div className="flex flex-col gap-3.5">
-              <div className="text-[length:clamp(28px,2.8cqw,40px)] leading-[0.95] font-black tracking-[-0.04em] text-white uppercase">
-                Could your game be next?
-              </div>
-              <p className="m-0 max-w-[360px] text-[15px] leading-[1.6] text-white">
-                Gamr selectively publishes games from African studios with a playable build.
-              </p>
-              <span className="text-[13px] font-bold tracking-[0.14em] text-white uppercase">Pitch a game →</span>
-            </div>
-          </Link>
+          <PitchCard />
         </div>
       </Section>
 
@@ -264,8 +248,9 @@ export default function GamesPage() {
         />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {NEXT.map((t) => (
-            <GameTile key={t.status + t.text} tile={t} />
+            <GameTile key={t.title} tile={t} />
           ))}
+          <PitchCard />
         </div>
       </Section>
 
