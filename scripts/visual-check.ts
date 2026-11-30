@@ -39,7 +39,16 @@ const VIEWPORTS = process.env.WIDTHS
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-const OVERFLOW_WIDTHS = [320, 360, 390, 414, 600, 760, 761, 768, 900, 1024, 1025, 1280, 1440];
+const OVERFLOW_WIDTHS = [320, 360, 390, 414, 430, 600, 760, 761, 768, 900, 1024, 1025, 1280, 1440];
+/** Pages without a mockup to diff against; checked for horizontal overflow only. */
+const OVERFLOW_ONLY = [
+  { name: "story", route: "/insights/spotify-gamr-music-meets-gaming" },
+  { name: "story-image-label", route: "/insights/afrodrive-roblox" },
+  { name: "pitch", route: "/publishing/pitch" },
+  { name: "privacy", route: "/privacy" },
+  { name: "terms", route: "/terms" },
+  { name: "not-found", route: "/this-page-does-not-exist" },
+];
 
 /** Shared freeze: no CSS motion, first crossfade frame and first carousel dot shown. */
 const FREEZE_CSS = `
@@ -131,7 +140,7 @@ async function main() {
   for (const width of OVERFLOW_WIDTHS) {
     const context = await browser.newContext({ viewport: { width, height: 900 } });
     const page = await context.newPage();
-    for (const p of pages) {
+    for (const p of only.length ? pages : [...pages, ...OVERFLOW_ONLY]) {
       await page.goto(BASE_URL + p.route, { waitUntil: "load" });
       const scroll = await page.evaluate(() => {
         document.documentElement.style.overflowX = "visible";

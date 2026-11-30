@@ -14,7 +14,6 @@ export const img = {
   mcl3: "/assets/games/my-city-life-3.png",
   afro: "/assets/games/afrodrive-illustration.png",
   crossroads: "/assets/games/crossroads-concept-illustration.png",
-  teaser: "/assets/games/unannounced-teaser.jpg",
   spotifyCase: "/assets/case-studies/spotify.jpg",
 } as const;
 

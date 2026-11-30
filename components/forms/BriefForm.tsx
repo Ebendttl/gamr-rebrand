@@ -1,6 +1,6 @@
 "use client";
 
-import { BRIEF_TOPICS, BUDGETS, CAPABILITIES, UPLOAD_ACCEPT } from "@/lib/enquiry-options";
+import { BRIEF_TOPICS, BUDGETS, CAPABILITIES, UPLOAD_ACCEPT, UPLOAD_HINT } from "@/lib/enquiry-options";
 import { CONTROL, Consent, Field, FormStatus, Honeypot, Submit, invalid } from "./fields";
 import { useEnquiry } from "./useEnquiry";
 
@@ -9,10 +9,16 @@ const FULL = "flex-[1_1_100%]";
 
 /** "Brief us" form on /for-brands, routed by "What's this about?". */
 export function BriefForm() {
-  const { state, onSubmit, fieldErrors: e, pending } = useEnquiry();
+  const { state, onSubmit, prefetch, fieldErrors: e, pending } = useEnquiry("brief");
 
   return (
-    <form className="flex flex-[1.6_1_520px] flex-wrap gap-5" onSubmit={onSubmit} encType="multipart/form-data">
+    <form
+      className="flex flex-[1.6_1_520px] flex-wrap gap-5"
+      onSubmit={onSubmit}
+      onFocus={prefetch}
+      encType="multipart/form-data"
+      noValidate
+    >
       <input type="hidden" name="form" value="brief" />
       <Honeypot />
       <Field id="b0" label="What’s this about?" basis={FULL} error={e.topic}>
@@ -59,8 +65,8 @@ export function BriefForm() {
           ))}
         </select>
       </Field>
-      <Field id="b10" label="Existing brief (upload)" basis={FULL} error={e.brief_file}>
-        <input className={CONTROL} id="b10" name="brief_file" type="file" accept={UPLOAD_ACCEPT} {...invalid("b10", e.brief_file)} />
+      <Field id="b10" label="Existing brief (upload)" basis={FULL} error={e.brief_file} hint={UPLOAD_HINT}>
+        <input className={CONTROL} id="b10" name="brief_file" type="file" accept={UPLOAD_ACCEPT} {...invalid("b10", e.brief_file, true)} />
       </Field>
       <Field id="b11" label="How will you measure success?" basis={FULL} error={e.success}>
         <input className={CONTROL} id="b11" name="success" type="text" {...invalid("b11", e.success)} />

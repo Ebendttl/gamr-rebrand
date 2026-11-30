@@ -6,8 +6,13 @@ import styles from "./motion.module.css";
 
 export type SlateGame = { title: string; src: ImageSrc; status: string; tone: BadgeTone };
 
+/** Cards per half of the loop: at 316 px each, six cover a 1,440 px screen so the seam never shows. */
+const MIN_PER_HALF = 6;
+
 /** Games hero slate: 46 s marquee of game cards; focusable, pauses on hover or focus. */
 export function GameSlate({ games }: { games: SlateGame[] }) {
+  // Short slates repeat within each half; the -50% loop still lines up because both halves are identical.
+  const half = Array.from({ length: Math.ceil(MIN_PER_HALF / games.length) }, () => games).flat();
   return (
     <div
       tabIndex={0}
@@ -19,7 +24,7 @@ export function GameSlate({ games }: { games: SlateGame[] }) {
       )}
     >
       <ul className={cn(styles.slate, "m-0 flex w-max list-none p-0")}>
-        {[...games, ...games].map((g, i) => (
+        {[...half, ...half].map((g, i) => (
           <li
             key={i}
             aria-hidden={i >= games.length ? true : undefined}

@@ -19,8 +19,8 @@ pnpm lint                    # TypeScript strict check
 | Variable | Purpose |
 |---|---|
 | `RESEND_API_KEY` | Resend API key for form email. Without it, `pnpm dev` logs submissions to the terminal instead of sending; production returns an error asking people to email info@gamr.africa. |
-| `MAIL_FROM` | Sender address, e.g. `Gamr website <website@gamr.africa>` (domain must be verified in Resend). |
-| `ROUTE_PUBLISHING` | Inbox for "Pitch a game". |
+| `MAIL_FROM` | Sender address, e.g. `Gamr website <website@gamr.africa>`. Used for team notifications and for the confirmation each sender receives, so the domain must be verified in Resend. |
+| `ROUTE_PUBLISHING` | Inbox for pitches (`/publishing/pitch`, and "Pitch a game" on `/contact`). |
 | `ROUTE_BRANDS` | Inbox for brand briefs and sponsorships. |
 | `ROUTE_LAB` | Inbox for "Learn with the Lab", "Partner with the Lab", "Hire talent" and Lab partnership briefs. |
 | `ROUTE_PRESS` | Inbox for press enquiries. |
@@ -28,7 +28,29 @@ pnpm lint                    # TypeScript strict check
 | `ROUTE_DEFAULT` | Fallback inbox (`info@gamr.africa`), also used for any unset route. |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, sitemap and robots (defaults to `https://gamr.africa`). |
 
-Team addresses live only in these variables; they are never rendered or sent to the browser. Change them in Vercel without a code change. Forms post to `app/api/enquiry/route.ts`, which validates with zod, drops honeypot submissions, rate-limits per IP (5 per 10 minutes per instance) and emails the routed inbox with the sender as `Reply-To`.
+Set them in Vercel under **Project → Settings → Environment Variables** for Production and Preview. Team addresses live only in these variables; they are never rendered or sent to the browser, and the only address on the site is info@gamr.africa. Change them in Vercel without a code change (redeploy to apply).
+
+### Forms
+
+The Contact (`/contact`), Brief (`/for-brands#brief`) and Pitch (`/publishing/pitch`) forms post to `app/api/enquiry/route.ts`. The schemas in `lib/enquiry.ts` (zod/mini) run in the browser for instant inline errors and again on the server. The handler:
+
+- drops spam silently: honeypot field filled, or the form submitted less than 3 s after it opened;
+- rate-limits per IP in memory per instance: 30 requests and 5 sent messages per 10 minutes;
+- accepts uploads (brief, pitch deck) only as PDF, PPT/PPTX, DOC/DOCX or KEY up to 10 MB, checked by extension, size and file signature;
+- emails the routed inbox with the sender as `Reply-To`, then sends the sender a short confirmation that repeats nothing they typed (so the form can't be used to send text to someone else).
+
+**Upload size on Vercel:** Vercel Functions reject request bodies over 4.5 MB before they reach the handler. The forms catch that response and ask for a link (pitch) or for the brief to be sent without the file, but files between 4.5 and 10 MB cannot be uploaded until uploads move to direct-to-storage (for example Vercel Blob).
+
+## Checks
+
+```bash
+pnpm exec playwright install chromium   # once
+pnpm build && pnpm start                 # terminal 1, then in terminal 2:
+pnpm visual-check     # pages that match the mockup, within 2 % at 390 and 1440 px, and no horizontal overflow from 320 px
+pnpm review-shots     # home carousel (every slide) and pages without a mockup at 360, 390, 430, 768, 1440 px; checks phone fit
+pnpm link-check       # crawls the sitemap: every link, CTA and #anchor resolves; no placeholder text or other email addresses
+pnpm form-check       # run against `pnpm dev`: pitch, contact and brief forms end to end in a browser
+```
 
 ## Visual check
 
@@ -45,8 +67,8 @@ Screenshots, diff images and `results.md` are written to `visual-diffs/` (git-ig
 ## Project layout
 
 - `app/`: one folder per route; metadata, sitemap, robots, icons and the OG image live here too.
-- `components/`: shared UI (Header, Footer, Section, Button, Card, Timeline, marquees, Carousel, forms…). Only `MobileMenu`, `Carousel`, `HeroVideo`, `InsightsGrid` and the forms run on the client.
-- `lib/`: design data (`nav.ts`, `images.ts`, `enquiry.ts`), site constants and helpers.
+- `components/`: shared UI (Header, Footer, Section, Button, Card, Timeline, marquees, carousels, forms…). Only `MobileMenu`, `HeroCarousel`, `Carousel`, `HeroVideo`, `InsightsGrid` and the forms run on the client.
+- `lib/`: design data (`nav.ts`, `images.ts`, `stories.ts`, `enquiry.ts`), site constants and helpers. Insights stories (cards and `/insights/[slug]` pages) all come from `lib/stories.ts`.
 - `public/assets/`: images, logos and video (high-resolution originals where available; `next/image` serves AVIF/WebP).
 - Design tokens are in `app/globals.css` (`@theme`). Tailwind's preflight is intentionally not loaded: the mockup relies on browser defaults, and matching them keeps the clone pixel-exact.
 

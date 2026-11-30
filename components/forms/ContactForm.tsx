@@ -10,7 +10,7 @@ const FULL = "flex-[1_1_100%]";
 
 /** Contact form, routed by "I want to…". `/contact?intent=pitch` (hire, lab, brief…) preselects the option. */
 export function ContactForm() {
-  const { state, onSubmit, fieldErrors: e, pending } = useEnquiry();
+  const { state, onSubmit, prefetch, fieldErrors: e, pending } = useEnquiry("contact");
   const [intent, setIntent] = useState<string>(CONTACT_INTENTS[0].value);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export function ContactForm() {
   }, []);
 
   return (
-    <form className="flex flex-wrap gap-5" onSubmit={onSubmit}>
+    <form className="flex flex-wrap gap-5" onSubmit={onSubmit} onFocus={prefetch} noValidate>
       <input type="hidden" name="form" value="contact" />
       <Honeypot />
       <Field id="c1" label="I want to…" basis={FULL} error={e.intent}>

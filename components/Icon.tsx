@@ -47,6 +47,16 @@ const PATHS = {
       <path d="M4 20V11M10 20V4M16 20v-7M3 20h18" />
     </>
   ),
+  chevronLeft: (
+    <>
+      <path d="M15 5l-7 7 7 7" />
+    </>
+  ),
+  chevronRight: (
+    <>
+      <path d="M9 5l7 7-7 7" />
+    </>
+  ),
   checkCircle: (
     <>
       <circle cx="12" cy="12" r="9" />
@@ -135,9 +145,19 @@ const PATHS = {
       <path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
     </>
   ),
+  pause: (
+    <>
+      <path d="M8 5v14M16 5v14" />
+    </>
+  ),
   phone: (
     <>
       <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+    </>
+  ),
+  play: (
+    <>
+      <path d="M7 4.5v15l12-7.5z" />
     </>
   ),
   pin: (
