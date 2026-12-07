@@ -9,7 +9,7 @@ Before deploying to production, verify that every intentional placeholder has be
 - `src/config/legal.ts`: `entityName` (`Gamr Tech Solutions Limited`) and `rcNumber` (`RC 1818488`) are filled; confirm `registeredAddress` against the CAC status report (`15` vs `15b Sobo Arobiodu Street, Ikeja, Lagos`), `dataProtectionEmail`, and retention wording with Eniola / legal. Once all four fields in `legal.ts` are filled, the `"Draft for legal review"` banner on `/privacy` and `/terms` hides automatically.
 - `src/config/stats.ts`: currently `"Company-reported Gamr programme records, through 2026"` — confirm start date and deduplicated participant register with Gamr Lab (Sunday Afariogun) and Eniola.
 - `lib/stories.ts`: replace the `[TODO: ...]` `"How we measured"` placeholders on both case studies (`spotify-gamr-music-meets-gaming` and `prime-hydration-nigeria-launch`) with verified records from Damilola Pedro / campaign owners (and Spotify reporting).
-- `app/contact/page.tsx`: confirm the public phone line (`+234 905 570 2309`) with Eniola / Operations before launch (or remove if unconfirmed).
+- `app/contact/page.tsx`: the unconfirmed public phone line (`+234 905 570 2309`) is currently omitted; restore it once Eniola / Operations confirms the official company line.
 - Run `pnpm link-check` after building and confirm zero unresolved `TODO`s, broken links, or missing anchors.
 
 ## 2. Attach `gamr.africa` (apex and `www`) to this Vercel project

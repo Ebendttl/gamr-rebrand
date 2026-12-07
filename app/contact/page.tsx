@@ -41,7 +41,7 @@ const ROUTES: { icon: IconName; title: string; text: string; cta: string; href: 
 
 const DETAILS: { icon: IconName; label: string; value: string; href?: string }[] = [
   { icon: "pin", label: "Visit", value: "UNILAG Guesthouse, University of Lagos, Lagos, Nigeria" },
-  { icon: "phone", label: "Call", value: "+234 905 570 2309", href: "tel:+2349055702309" },
+  // TODO: restore Call row once Eniola/Operations confirms Gamr's official public phone line.
   { icon: "mail", label: "Email", value: "info@gamr.africa", href: "mailto:info@gamr.africa" },
 ];
 
