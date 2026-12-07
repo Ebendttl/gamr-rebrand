@@ -119,9 +119,10 @@ export default function PrivacyPage() {
 
       <LegalSection title="How long we keep it">
         <p>
-          We keep enquiries, brand briefs, game pitches, uploaded pitch files and IP declarations in our team inboxes only for as long as we
-          need them to respond, to consider your proposal and to keep a record of our dealings with you, and then delete them. Spam-check
-          data held in server memory is cleared after about ten minutes. Hosting logs are kept by Vercel for a limited period.
+          As an interim principle pending final legal sign-off, we keep enquiries, brand briefs, game pitches, uploaded pitch files and IP
+          declarations in our team inboxes only for as long as needed to review, respond and maintain dealings, and then securely delete
+          them, subject to legal or regulatory retention requirements. Spam-check data held in server memory is cleared after about ten
+          minutes. Hosting logs are kept by Vercel for a limited period.
         </p>
       </LegalSection>
 

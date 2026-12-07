@@ -1,5 +1,5 @@
 /**
  * Source attribution for stats displayed on Home and /lab.
- * Update this single file once the confirmed programme date range is ready.
+ * TODO: confirm starting date and deduplicated participant register with Gamr Lab (Sunday Afariogun) and Eniola.
  */
-export const LAB_TRAINED_SOURCE = "Gamr Lab programme records, [TODO: date range]";
+export const LAB_TRAINED_SOURCE = "Company-reported Gamr programme records, through 2026";

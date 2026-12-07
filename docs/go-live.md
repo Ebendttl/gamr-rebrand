@@ -6,9 +6,10 @@ Follow these steps in order when cutting `gamr.africa` over to this Vercel proje
 
 Before deploying to production, verify that every intentional placeholder has been replaced with approved copy:
 
-- `src/config/legal.ts`: replace all four `TODO` fields (`entityName`, `rcNumber`, `registeredAddress`, `dataProtectionEmail`). Once all four are filled, the `"Draft for legal review"` banner on `/privacy` and `/terms` hides automatically.
-- `src/config/stats.ts`: replace `[TODO: date range]` in `LAB_TRAINED_SOURCE` (used on `/` and `/lab`).
-- `lib/stories.ts`: replace the `[TODO: ...]` `"How we measured"` placeholders on both case studies (`spotify-gamr-music-meets-gaming` and `prime-hydration-nigeria-launch`).
+- `src/config/legal.ts`: `entityName` (`Gamr Tech Solutions Limited`) and `rcNumber` (`RC 1818488`) are filled; confirm `registeredAddress` against the CAC status report (`15` vs `15b Sobo Arobiodu Street, Ikeja, Lagos`), `dataProtectionEmail`, and retention wording with Eniola / legal. Once all four fields in `legal.ts` are filled, the `"Draft for legal review"` banner on `/privacy` and `/terms` hides automatically.
+- `src/config/stats.ts`: currently `"Company-reported Gamr programme records, through 2026"` — confirm start date and deduplicated participant register with Gamr Lab (Sunday Afariogun) and Eniola.
+- `lib/stories.ts`: replace the `[TODO: ...]` `"How we measured"` placeholders on both case studies (`spotify-gamr-music-meets-gaming` and `prime-hydration-nigeria-launch`) with verified records from Damilola Pedro / campaign owners (and Spotify reporting).
+- `app/contact/page.tsx`: confirm the public phone line (`+234 905 570 2309`) with Eniola / Operations before launch (or remove if unconfirmed).
 - Run `pnpm link-check` after building and confirm zero unresolved `TODO`s, broken links, or missing anchors.
 
 ## 2. Attach `gamr.africa` (apex and `www`) to this Vercel project
@@ -28,12 +29,12 @@ In **Project → Settings → Environment Variables** (scoped to **Production**)
 |---|---|
 | `RESEND_API_KEY` | Production Resend API key |
 | `MAIL_FROM` | Verified sender, e.g. `Gamr website <website@gamr.africa>` |
-| `ROUTE_PUBLISHING` | Inbox for game pitches |
-| `ROUTE_BRANDS` | Inbox for brand briefs and sponsorships |
-| `ROUTE_LAB` | Inbox for Lab enquiries, partnerships and talent hiring |
-| `ROUTE_PRESS` | Inbox for press enquiries |
-| `ROUTE_CAREERS` | Inbox for careers |
-| `ROUTE_DEFAULT` | `info@gamr.africa` (fallback inbox) |
+| `ROUTE_PUBLISHING` | Inbox for game pitches (confirm with Seyi / Eniola & Publishing owner) |
+| `ROUTE_BRANDS` | Inbox for brand briefs and sponsorships (confirm with Damilola / Partnerships) |
+| `ROUTE_LAB` | Inbox for Lab enquiries, partnerships and talent hiring (confirm with Sunday Afariogun / Gamr Lab) |
+| `ROUTE_PRESS` | Inbox for press enquiries (confirm with Eniola / Partnerships) |
+| `ROUTE_CAREERS` | Inbox for careers (confirm with Operations / HR) |
+| `ROUTE_DEFAULT` | Fallback inbox (`info@gamr.africa` is recorded; confirm technical fallback with Seyi) |
 | `NEXT_PUBLIC_SITE_URL` | `https://gamr.africa` |
 
 > [!IMPORTANT]

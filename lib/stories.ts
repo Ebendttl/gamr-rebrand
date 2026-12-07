@@ -83,11 +83,11 @@ export const STORIES: Story[] = [
           { value: "20M+", label: "Combined digital impressions" },
         ],
         note: "Results as published by Gamr",
-        // TODO: replace each measurement placeholder with Gamr's verified methodology before launch.
+        // TODO: confirm counting/measurement records with Damilola Pedro / campaign owner (and Spotify reporting for impressions).
         measured: [
-          { label: "Attendees", note: "[TODO: how attendees / guests were counted]" },
-          { label: "Playlist entries", note: "[TODO: how playlist entries were tracked]" },
-          { label: "Impressions", note: "[TODO: how combined digital impressions were measured]" },
+          { label: "Attendees", note: "[TODO: confirm counting method with Damilola Pedro / campaign owner]" },
+          { label: "Playlist entries", note: "[TODO: confirm tracking export/methodology with Damilola Pedro / campaign owner]" },
+          { label: "Impressions", note: "[TODO: confirm channels, period and deduplication with Damilola Pedro and Spotify reporting]" },
         ],
       },
       {
@@ -132,12 +132,15 @@ export const STORIES: Story[] = [
           { value: "1,200+", label: "Bottles distributed" },
         ],
         note: "Results as published by Gamr",
-        // TODO: replace each measurement placeholder with Gamr's verified methodology before launch.
+        // TODO: confirm counting/measurement records with Damilola Pedro / campaign owner.
         measured: [
-          { label: "Attendees", note: "[TODO: how attendees were counted]" },
-          { label: "Impressions", note: "[TODO: how impressions were measured]" },
-          { label: "Engagement", note: "[TODO: how average engagement was calculated]" },
-          { label: "Bottles", note: "[TODO: how bottles distributed were recorded]" },
+          { label: "Attendees", note: "[TODO: confirm check-in/ticketing/door-count record with Damilola Pedro / campaign owner]" },
+          {
+            label: "Impressions",
+            note: "[TODO: confirm channel-level analytics and reporting period with Damilola Pedro / campaign owner]",
+          },
+          { label: "Engagement", note: "[TODO: confirm formula, denominator and included posts with Damilola Pedro / campaign owner]" },
+          { label: "Bottles", note: "[TODO: confirm stock/distribution reconciliation record with Damilola Pedro / campaign owner]" },
         ],
       },
       { type: "p", text: "The launch became a local trend on X." },
