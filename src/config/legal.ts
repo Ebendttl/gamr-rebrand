@@ -8,11 +8,10 @@ export const LEGAL_IDENTITY = {
   rcNumber: "RC 1818488",
   // TODO: confirm against current CAC status report with Eniola/legal (15 vs 15b Sobo Arobiodu Street).
   registeredAddress: "15 Sobo Arobiodu Street, GRA, Ikeja, Lagos, Nigeria",
-  // TODO: confirm with Eniola/legal whether info@gamr.africa remains the permanent data-protection inbox.
   dataProtectionEmail: "info@gamr.africa",
 } as const;
 
-// TODO: set to false only after Eniola/legal sign off on registeredAddress, dataProtectionEmail, and retention wording.
+// TODO: set to false after Eniola/legal confirm registeredAddress against the CAC status report and sign off on retention wording.
 const LEGAL_REVIEW_PENDING = true;
 
 export const isTodoValue = (value: string): boolean => value.trim() === "" || /\bTODO\b/i.test(value);
