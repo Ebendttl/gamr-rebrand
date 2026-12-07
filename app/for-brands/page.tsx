@@ -51,7 +51,7 @@ const CASES: { client: string; slug: string; src: ImageSrc; alt: string; rows: R
     client: "Spotify",
     slug: "spotify-gamr-music-meets-gaming",
     src: img.spotifyCase,
-    alt: "Spotify campaign",
+    alt: "Spotify logo on a dark background",
     rows: [
       {
         label: "Objective",
@@ -69,7 +69,7 @@ const CASES: { client: string; slug: string; src: ImageSrc; alt: string; rows: R
     client: "Prime Hydration",
     slug: "prime-hydration-nigeria-launch",
     src: img.caseHero,
-    alt: "Prime Hydration campaign",
+    alt: "Photo of gaming chairs and controllers at the Carven gaming lounge",
     rows: [
       { label: "Objective", value: "Introduce Prime to Nigeria and position it with gamers and Gen Z." },
       {

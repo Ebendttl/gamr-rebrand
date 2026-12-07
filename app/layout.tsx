@@ -12,11 +12,14 @@ const inter = localFont({
   display: "swap",
 });
 
+const isProduction = process.env.VERCEL_ENV === "production";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Gamr: Games from Africa. Played everywhere.", template: "%s · Gamr" },
   description:
     "Gamr creates original games and selectively partners with African studios to fund, finish, launch and grow distinctive titles.",
+  ...(isProduction ? {} : { robots: { index: false, follow: false } }),
 };
 
 const ORGANIZATION = {

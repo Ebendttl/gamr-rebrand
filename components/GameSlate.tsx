@@ -4,7 +4,7 @@ import { Badge, type BadgeTone } from "./Badge";
 import { ImageBlock } from "./ImageBlock";
 import styles from "./motion.module.css";
 
-export type SlateGame = { title: string; src: ImageSrc; status: string; tone: BadgeTone };
+export type SlateGame = { title: string; src: ImageSrc; alt: string; status: string; tone: BadgeTone };
 
 /** Cards per half of the loop: at 316 px each, six cover a 1,440 px screen so the seam never shows. */
 const MIN_PER_HALF = 6;
@@ -30,7 +30,7 @@ export function GameSlate({ games }: { games: SlateGame[] }) {
             aria-hidden={i >= games.length ? true : undefined}
             className="mr-4 flex flex-[0_0_300px] flex-col border border-line bg-surface"
           >
-            <ImageBlock src={g.src} alt={g.title} sizes="300px" className="border-b border-line md:h-[250px]" />
+            <ImageBlock src={g.src} alt={g.alt} sizes="300px" className="border-b border-line md:h-[250px]" />
             <div className="flex flex-col gap-3 p-5">
               <Badge tone={g.tone}>{g.status}</Badge>
               <div className="text-[30px] leading-[0.95] font-black tracking-[-0.045em] uppercase">{g.title}</div>

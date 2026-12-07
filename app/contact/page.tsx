@@ -41,7 +41,8 @@ const ROUTES: { icon: IconName; title: string; text: string; cta: string; href: 
 
 const DETAILS: { icon: IconName; label: string; value: string; href?: string }[] = [
   { icon: "pin", label: "Visit", value: "UNILAG Guesthouse, University of Lagos, Lagos, Nigeria" },
-  { icon: "phone", label: "Call", value: "+234 905 570 2309", href: "tel:+2349055702309" },
+  // Phone row omitted per review: +234 905 570 2309 is unconfirmed and +234 813 054 8142 is Joyce Ufiobor's Partnerships line only.
+  // TODO: add a Call row only if Operations/Eniola approves a dedicated general company phone line.
   { icon: "mail", label: "Email", value: "info@gamr.africa", href: "mailto:info@gamr.africa" },
 ];
 

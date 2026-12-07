@@ -61,11 +61,11 @@ const LEADERS = [
 const PHOTOS: { src: ImageSrc; alt: string; position: string; caption: string }[] = [
   {
     src: img.teamLaunch,
-    alt: "The team in Lab t-shirts at the Lab launch",
+    alt: "Photo of the team in Lab t-shirts at the Lab launch",
     position: "center 40%",
     caption: "At the Lab launch, University of Lagos",
   },
-  { src: img.squad, alt: "The Gamr team together on stage", position: "center 22%", caption: "The Gamr team" },
+  { src: img.squad, alt: "Photo of the Gamr team together on stage", position: "center 22%", caption: "The Gamr team" },
 ];
 
 const MORE: { icon: IconName; title: string; text: string; link: string; href: string }[] = [
@@ -151,9 +151,6 @@ export default function CompanyPage() {
               <p className="m-0 max-w-[420px] text-[15px] leading-[1.6] text-muted">{l.text}</p>
             </div>
           ))}
-        </div>
-        <div className="mt-4">
-          <Mono size={10}>Individual portraits to follow</Mono>
         </div>
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           {PHOTOS.map((p) => (

@@ -35,7 +35,7 @@ export default function InsightsPage() {
           <div className="flex-[1.4_1_460px]">
             <ImageBlock
               src={img.labTalk}
-              alt="A session at the Lab, University of Lagos"
+              alt="Photo of a session at the Lab, University of Lagos"
               preload
               sizes="(min-width: 761px) 60vw, 100vw"
               className="md:h-[440px]"
@@ -50,7 +50,7 @@ export default function InsightsPage() {
             <p className="m-0 max-w-[420px] text-[16px] leading-[1.6] text-muted">
               The Lab formally opened on 20 March 2025 at the UNILAG Guest Houses, Akoka, Lagos.
             </p>
-            <Mono>Gamr · Mar 2025</Mono>
+            <Mono>Gamr · Published Mar 2025</Mono>
           </div>
         </Link>
       </Section>

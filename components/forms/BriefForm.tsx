@@ -14,6 +14,8 @@ export function BriefForm() {
   return (
     <form
       className="flex flex-[1.6_1_520px] flex-wrap gap-5"
+      method="post"
+      action="/api/enquiry"
       onSubmit={onSubmit}
       onFocus={prefetch}
       encType="multipart/form-data"

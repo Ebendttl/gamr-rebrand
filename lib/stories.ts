@@ -11,7 +11,7 @@ export type StoryBlock =
   | { type: "p"; text: string }
   | { type: "list"; items: string[] }
   | { type: "rows"; rows: { label: string; value: string }[] }
-  | { type: "stats"; stats: { value: string; label: string }[]; note?: string }
+  | { type: "stats"; stats: { value: string; label: string }[]; note?: string; measured?: { label: string; note: string }[] }
   | { type: "quote"; quote: string; name: string; context: string }
   | { type: "images"; images: { src: ImageSrc; alt: string }[] }
   | { type: "cta"; buttons: { label: string; href: string }[] };
@@ -22,6 +22,8 @@ export type Story = {
   title: string;
   /** Shown as the date; stories without an approved date show "Gamr". */
   date: string;
+  /** Optional campaign year shown next to the published date on case studies. */
+  campaign?: string;
   /** Meta description and social card text. */
   description: string;
   src: ImageSrc;
@@ -41,10 +43,11 @@ export const STORIES: Story[] = [
     kind: "Case study",
     title: "Spotify × Gamr: where music meets gaming",
     date: "10 Aug 2026",
+    campaign: "2024",
     description:
       "Case study: a music-and-gaming event at Carven to build Spotify’s visibility and affinity among Gen Z and Millennial gamers.",
     src: img.spotifyCase,
-    alt: "Spotify campaign",
+    alt: "Spotify logo on a dark background",
     body: [
       {
         type: "rows",
@@ -79,7 +82,21 @@ export const STORIES: Story[] = [
           { value: "1,000+", label: "Playlist entries" },
           { value: "20M+", label: "Combined digital impressions" },
         ],
-        note: "Results as published by Gamr",
+        note: "Results as published by Gamr (company-reported; not independently verified)",
+        measured: [
+          {
+            label: "400+ Guests",
+            note: "Reported in Gamr’s published campaign recap as event attendance; the available record does not specify whether this was based on check-ins, RSVPs or a door count.",
+          },
+          {
+            label: "1,000+ Playlist entries",
+            note: "Reported as song submissions captured through the Spotify playlist hub and onsite ‘Powered by Music’ playlist-registration booths.",
+          },
+          {
+            label: "20M+ Combined digital impressions",
+            note: "Reported as combined impressions from Spotify and Gamr campaign content distributed across TikTok, Instagram, X and Gamr community channels; platform-level exports and deduplication methodology were not available for review.",
+          },
+        ],
       },
       {
         type: "cta",
@@ -95,9 +112,10 @@ export const STORIES: Story[] = [
     kind: "Case study",
     title: "Launching Prime Hydration to Nigeria’s gamers",
     date: "9 Aug 2026",
+    campaign: "2024",
     description: "Case study: Gamr turned Carven into a Prime-branded gaming venue to introduce Prime to Nigeria’s gamers and Gen Z.",
     src: img.caseHero,
-    alt: "Prime Hydration campaign",
+    alt: "Photo of gaming chairs and controllers at the Carven gaming lounge",
     body: [
       {
         type: "rows",
@@ -121,7 +139,25 @@ export const STORIES: Story[] = [
           { value: "22%", label: "Average engagement" },
           { value: "1,200+", label: "Bottles distributed" },
         ],
-        note: "Results as published by Gamr",
+        note: "Results as published by Gamr (company-reported; not independently verified)",
+        measured: [
+          {
+            label: "500+ Attendees",
+            note: "Reported in Gamr’s published post-event recap as live attendance; the underlying check-in or door-count method was not specified.",
+          },
+          {
+            label: "1M+ Impressions",
+            note: "Reported as impressions generated through digital marketing and creator-led campaign content; channel-level analytics and the reporting period were not available for review.",
+          },
+          {
+            label: "22% Average engagement",
+            note: "Reported as average engagement across branded campaign posts; the included post set, denominator and calculation formula were not specified.",
+          },
+          {
+            label: "1,200+ Bottles distributed",
+            note: "Reported in the event recap as bottles distributed during the activation; an underlying stock-distribution reconciliation was not available for review.",
+          },
+        ],
       },
       { type: "p", text: "The launch became a local trend on X." },
       {
@@ -141,7 +177,7 @@ export const STORIES: Story[] = [
     description:
       "My City Life: New York, a free browser life sim in a low-poly New York City, is live. A Gamr Original; play at mycitylife.gg.",
     src: img.mcl1,
-    alt: "My City Life: a player outside their room near 74th St in Jackson Heights",
+    alt: "My City Life screenshot: a player outside their room near 74th St in Jackson Heights",
     body: [
       {
         type: "p",
@@ -160,8 +196,8 @@ export const STORIES: Story[] = [
       {
         type: "images",
         images: [
-          { src: img.mcl2, alt: "My City Life: the in-game phone with apps for rent, transit and more" },
-          { src: img.mcl3, alt: "My City Life: the in-game transit map of New York" },
+          { src: img.mcl2, alt: "My City Life screenshot: the in-game phone with apps for rent, transit and more" },
+          { src: img.mcl3, alt: "My City Life screenshot: the in-game transit map of New York" },
         ],
       },
       { type: "cta", buttons: [{ label: "Play in Browser", href: "https://mycitylife.gg/" }] },
@@ -175,7 +211,7 @@ export const STORIES: Story[] = [
     description:
       "The Lab formally opened on 20 March 2025 at the UNILAG Guest Houses, Akoka, Lagos, to train game developers, designers and esports entrepreneurs.",
     src: img.teamLaunch,
-    alt: "The Gamr team at the Lab launch, University of Lagos",
+    alt: "Photo of the Gamr team at the Lab launch, University of Lagos",
     position: "center 35%",
     body: [
       { type: "p", text: "The Lab formally opened on 20 March 2025 at the UNILAG Guest Houses, Akoka, Lagos." },
@@ -207,7 +243,7 @@ export const STORIES: Story[] = [
     date: "Gamr",
     description: "Inside the Lab at the University of Lagos: the space, the programmes and the partners behind it.",
     src: img.labRoom,
-    alt: "Guests and learners at the Lab workstations during the launch",
+    alt: "Photo of guests and learners at the Lab workstations during the launch",
     position: "center 60%",
     body: [
       { type: "p", text: "The Lab trains game developers, designers and esports entrepreneurs." },
@@ -247,7 +283,7 @@ export const STORIES: Story[] = [
     description:
       "AfroDrive: start as a local bus driver and build a transport empire across vibrant African-inspired cities. A Gamr Original on Roblox.",
     src: img.afro,
-    alt: "Illustration of a yellow bus on an African city street, inspired by AfroDrive",
+    alt: "AfroDrive illustration: a yellow bus on an African city street",
     imageLabel: "Illustration",
     body: [
       {
@@ -270,6 +306,9 @@ export const STORIES: Story[] = [
 export const FEATURED_SLUG = "lab-opens-university-of-lagos";
 
 export const storyHref = (slug: string) => `/insights/${slug}`;
+
+/** Format a story's published date for cards and article headers (stories without a date keep "Gamr"). */
+export const storyDateLabel = (story: Pick<Story, "date">) => (story.date === "Gamr" ? "Gamr" : `Published ${story.date}`);
 
 export function getStory(slug: string): Story | undefined {
   return STORIES.find((s) => s.slug === slug);

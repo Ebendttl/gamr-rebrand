@@ -78,11 +78,25 @@ export function PitchForm() {
   }
 
   return (
-    <form className="flex flex-col gap-8" onSubmit={handleSubmit} onFocus={prefetch} encType="multipart/form-data" noValidate>
+    <form
+      className="flex flex-col gap-8"
+      method="post"
+      action="/api/enquiry"
+      onSubmit={handleSubmit}
+      onFocus={prefetch}
+      encType="multipart/form-data"
+      noValidate
+    >
+      <noscript
+        dangerouslySetInnerHTML={{
+          __html:
+            "<style>[data-pitch-fieldset]{display:flex!important}[data-pitch-progress],[data-pitch-next]{display:none!important}[data-pitch-submit]{display:block!important}</style>",
+        }}
+      />
       <input type="hidden" name="form" value="pitch" />
       <Honeypot />
 
-      <div className="flex flex-col gap-3">
+      <div data-pitch-progress="" className="flex flex-col gap-3">
         <p className="m-0 font-mono text-[12px] font-bold tracking-[0.16em] text-blue-text uppercase">
           {`Step ${step + 1} of ${PITCH_STEPS.length}`}
         </p>
@@ -99,6 +113,7 @@ export function PitchForm() {
       {PITCH_STEPS.map((s, i) => (
         <fieldset
           key={s.title}
+          data-pitch-fieldset=""
           hidden={i !== step}
           // No CSS reset here, so `flex` would override [hidden]; toggle display explicitly.
           className={cn("m-0 flex-wrap gap-5 border-0 p-0", i === step ? "flex" : "hidden")}
@@ -295,13 +310,14 @@ export function PitchForm() {
       {state.status === "error" && <FormStatus tone="error" message={state.error} />}
 
       <div className="flex flex-wrap gap-3 *:flex-[1_1_100%] md:*:flex-[0_1_auto]">
-        {step < LAST ? (
-          <button type="submit" className={cn(buttonClasses("primary"), "cursor-pointer rounded-none font-sans")}>
+        {step < LAST && (
+          <button type="submit" data-pitch-next="" className={cn(buttonClasses("primary"), "cursor-pointer rounded-none font-sans")}>
             Next: {PITCH_STEPS[step + 1]?.title}
           </button>
-        ) : (
-          <Submit pending={pending}>Send Pitch</Submit>
         )}
+        <div data-pitch-submit="" className={step < LAST ? "hidden" : undefined}>
+          <Submit pending={pending}>Send Pitch</Submit>
+        </div>
         {step > 0 && (
           <button
             type="button"
