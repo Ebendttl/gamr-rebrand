@@ -6,9 +6,9 @@ Follow these steps in order when cutting `gamr.africa` over to this Vercel proje
 
 Before deploying to production, verify that every intentional placeholder has been replaced with approved copy:
 
-- `src/config/legal.ts`: `entityName` (`Gamr Tech Solutions Limited`) and `rcNumber` (`RC 1818488`) are filled; confirm `registeredAddress` against the CAC status report (`15` vs `15b Sobo Arobiodu Street, Ikeja, Lagos`), `dataProtectionEmail`, and retention wording with Eniola / legal. Once all four fields in `legal.ts` are filled, the `"Draft for legal review"` banner on `/privacy` and `/terms` hides automatically.
+- `src/config/legal.ts`: `entityName` (`Gamr Tech Solutions Limited`) and `rcNumber` (`RC 1818488`) are confirmed; `registeredAddress` (`15 Sobo Arobiodu Street, GRA, Ikeja, Lagos`) and `dataProtectionEmail` (`info@gamr.africa`) are provisional pending CAC/legal confirmation from Eniola/legal. Once confirmed (along with retention wording), set `LEGAL_REVIEW_PENDING = false` in `src/config/legal.ts` to clear the `"Draft for legal review"` banner on `/privacy` and `/terms`.
 - `src/config/stats.ts`: currently `"Company-reported Gamr programme records, through 2026"` — confirm start date and deduplicated participant register with Gamr Lab (Sunday Afariogun) and Eniola.
-- `lib/stories.ts`: replace the `[TODO: ...]` `"How we measured"` placeholders on both case studies (`spotify-gamr-music-meets-gaming` and `prime-hydration-nigeria-launch`) with verified records from Damilola Pedro / campaign owners (and Spotify reporting).
+- `lib/stories.ts`: replace the provisional `"How we measured"` notes on both case studies (`spotify-gamr-music-meets-gaming` and `prime-hydration-nigeria-launch`) with confirmed methodology records from Damilola Pedro / campaign owners (and Spotify reporting).
 - `app/contact/page.tsx`: the unconfirmed public phone line (`+234 905 570 2309`) is currently omitted; restore it once Eniola / Operations confirms the official company line.
 - Run `pnpm link-check` after building and confirm zero unresolved `TODO`s, broken links, or missing anchors.
 

@@ -1,19 +1,21 @@
 /**
  * Legal identity details rendered on /privacy and /terms.
- * While any value contains "TODO" (or is empty), both pages automatically show the
- * "Draft for legal review" label. Replace all four values with confirmed details to clear it.
+ * Provisional head-office address and general inbox are shown until Eniola/legal confirm
+ * the CAC status report address, dedicated data-protection inbox, and retention wording.
  */
 export const LEGAL_IDENTITY = {
   entityName: "Gamr Tech Solutions Limited",
   rcNumber: "RC 1818488",
-  // TODO: verify exact CAC-registered address with Eniola/legal against current CAC status report
-  // (records conflict between 15 Sobo Arobiodu Street, GRA, Ikeja, Lagos and 15b Sobo Arobiodu Street, Ikeja, Lagos).
-  registeredAddress: "[TODO: registered address — confirm with Eniola/legal against CAC status report]",
-  // TODO: confirm approved data-protection contact inbox with Eniola/legal (info@gamr.africa / hello@gamr.africa recorded; do not assume privacy@ or legal@).
-  dataProtectionEmail: "[TODO: data-protection contact email — confirm with Eniola/legal]",
+  // TODO: confirm exact CAC-registered address with Eniola/legal (15 vs 15b Sobo Arobiodu Street, Ikeja, Lagos).
+  registeredAddress: "15 Sobo Arobiodu Street, GRA, Ikeja, Lagos",
+  // TODO: confirm approved data-protection inbox with Eniola/legal (provisional fallback: info@gamr.africa).
+  dataProtectionEmail: "info@gamr.africa",
 } as const;
+
+// TODO: set to false only after Eniola/legal sign off on registeredAddress, dataProtectionEmail, and retention wording.
+const LEGAL_REVIEW_PENDING = true;
 
 export const isTodoValue = (value: string): boolean => value.trim() === "" || /\bTODO\b/i.test(value);
 
-/** True while any legal identity field is still a TODO or blank, so the draft label cannot be removed by mistake. */
-export const isLegalDraft: boolean = Object.values(LEGAL_IDENTITY).some(isTodoValue);
+/** True while legal sign-off is pending or any field is blank/TODO, keeping "Draft for legal review" visible. */
+export const isLegalDraft: boolean = LEGAL_REVIEW_PENDING || Object.values(LEGAL_IDENTITY).some(isTodoValue);

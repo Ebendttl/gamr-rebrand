@@ -83,11 +83,20 @@ export const STORIES: Story[] = [
           { value: "20M+", label: "Combined digital impressions" },
         ],
         note: "Results as published by Gamr",
-        // TODO: confirm counting/measurement records with Damilola Pedro / campaign owner (and Spotify reporting for impressions).
+        // TODO: replace provisional notes with confirmed records from Damilola Pedro / campaign owner (and Spotify reporting).
         measured: [
-          { label: "Attendees", note: "[TODO: confirm counting method with Damilola Pedro / campaign owner]" },
-          { label: "Playlist entries", note: "[TODO: confirm tracking export/methodology with Damilola Pedro / campaign owner]" },
-          { label: "Impressions", note: "[TODO: confirm channels, period and deduplication with Damilola Pedro and Spotify reporting]" },
+          {
+            label: "Attendees",
+            note: "On-site guest attendance at Carven (counting record pending confirmation).",
+          },
+          {
+            label: "Playlist entries",
+            note: "Entries captured via Spotify’s playlist hub and onsite song registration (export methodology pending confirmation).",
+          },
+          {
+            label: "Impressions",
+            note: "Combined Spotify and Gamr digital content across TikTok, Instagram, X and community channels (reporting window pending confirmation).",
+          },
         ],
       },
       {
@@ -132,15 +141,24 @@ export const STORIES: Story[] = [
           { value: "1,200+", label: "Bottles distributed" },
         ],
         note: "Results as published by Gamr",
-        // TODO: confirm counting/measurement records with Damilola Pedro / campaign owner.
+        // TODO: replace provisional notes with confirmed records from Damilola Pedro / campaign owner.
         measured: [
-          { label: "Attendees", note: "[TODO: confirm check-in/ticketing/door-count record with Damilola Pedro / campaign owner]" },
+          {
+            label: "Attendees",
+            note: "On-site event attendance at Carven (check-in record pending confirmation).",
+          },
           {
             label: "Impressions",
-            note: "[TODO: confirm channel-level analytics and reporting period with Damilola Pedro / campaign owner]",
+            note: "Digital marketing and creator-led content reach (channel analytics export pending confirmation).",
           },
-          { label: "Engagement", note: "[TODO: confirm formula, denominator and included posts with Damilola Pedro / campaign owner]" },
-          { label: "Bottles", note: "[TODO: confirm stock/distribution reconciliation record with Damilola Pedro / campaign owner]" },
+          {
+            label: "Engagement",
+            note: "Campaign engagement across creator and branded posts (calculation formula pending confirmation).",
+          },
+          {
+            label: "Bottles",
+            note: "On-site product distribution at Carven (stock reconciliation pending confirmation).",
+          },
         ],
       },
       { type: "p", text: "The launch became a local trend on X." },
