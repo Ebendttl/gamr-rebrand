@@ -1,5 +1,5 @@
 /**
  * Source attribution for stats displayed on Home and /lab.
- * TODO: confirm starting date and deduplicated participant register with Gamr Lab (Sunday Afariogun) and Eniola.
+ * Cumulative company-reported figure through 2026; no starting year established in records.
  */
-export const LAB_TRAINED_SOURCE = "Company-reported Gamr programme records, through 2026";
+export const LAB_TRAINED_SOURCE = "Cumulative company-reported Gamr programme records, through 2026";

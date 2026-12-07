@@ -6,9 +6,9 @@
 export const LEGAL_IDENTITY = {
   entityName: "Gamr Tech Solutions Limited",
   rcNumber: "RC 1818488",
-  // TODO: confirm exact CAC-registered address with Eniola/legal (15 vs 15b Sobo Arobiodu Street, Ikeja, Lagos).
-  registeredAddress: "15 Sobo Arobiodu Street, GRA, Ikeja, Lagos",
-  // TODO: confirm approved data-protection inbox with Eniola/legal (provisional fallback: info@gamr.africa).
+  // TODO: confirm against current CAC status report with Eniola/legal (15 vs 15b Sobo Arobiodu Street).
+  registeredAddress: "15 Sobo Arobiodu Street, GRA, Ikeja, Lagos, Nigeria",
+  // TODO: confirm with Eniola/legal whether info@gamr.africa remains the permanent data-protection inbox.
   dataProtectionEmail: "info@gamr.africa",
 } as const;
 

@@ -27,7 +27,8 @@ export default function PrivacyPage() {
         </p>
         <LegalIdentityDetails />
         <p>
-          Data-protection enquiries go to {dpContact}. General enquiries go to <a href="mailto:info@gamr.africa">info@gamr.africa</a>.
+          For privacy questions or to exercise your data-protection rights, contact {dpContact}. General enquiries go to{" "}
+          <a href="mailto:info@gamr.africa">info@gamr.africa</a>.
         </p>
       </LegalSection>
 
@@ -119,10 +120,10 @@ export default function PrivacyPage() {
 
       <LegalSection title="How long we keep it">
         <p>
-          As an interim principle pending final legal sign-off, we keep enquiries, brand briefs, game pitches, uploaded pitch files and IP
-          declarations in our team inboxes only for as long as needed to review, respond and maintain dealings, and then securely delete
-          them, subject to legal or regulatory retention requirements. Spam-check data held in server memory is cleared after about ten
-          minutes. Hosting logs are kept by Vercel for a limited period.
+          We retain personal data only for as long as necessary to review and respond to your submission, maintain relevant business
+          dealings, comply with legal obligations, resolve disputes and enforce agreements. When it is no longer required, we securely
+          delete or anonymise it. Spam-check data held in server memory is cleared after about ten minutes. Hosting logs are kept by Vercel
+          for a limited period.
         </p>
       </LegalSection>
 

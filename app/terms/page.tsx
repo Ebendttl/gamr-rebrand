@@ -80,10 +80,10 @@ export default function TermsPage() {
             temporary server memory, and Vercel processes technical hosting logs.
           </li>
           <li>
-            <strong>How long it is kept</strong>: as an interim principle pending final legal sign-off, submissions, pitch files and IP
-            declarations are kept in the team inbox only for as long as needed to review, respond and maintain dealings, and then securely
-            deleted, subject to legal or regulatory retention requirements. In-memory spam-check data clears after about ten minutes; Vercel
-            retains hosting logs for a limited period.
+            <strong>How long it is kept</strong>: we retain submissions, uploaded pitch files and IP declarations only for as long as
+            necessary to review and respond to your submission, maintain relevant business dealings, comply with legal obligations, resolve
+            disputes and enforce agreements. When no longer required, they are securely deleted or anonymised. In-memory spam-check data
+            clears after about ten minutes; Vercel retains hosting logs for a limited period.
           </li>
           <li>
             <strong>Who sees it</strong>: each submission goes only to the Gamr team inbox responsible for that route. Game pitches, pitch

@@ -82,20 +82,19 @@ export const STORIES: Story[] = [
           { value: "1,000+", label: "Playlist entries" },
           { value: "20M+", label: "Combined digital impressions" },
         ],
-        note: "Results as published by Gamr",
-        // TODO: replace provisional notes with confirmed records from Damilola Pedro / campaign owner (and Spotify reporting).
+        note: "Results as published by Gamr (company-reported; not independently verified)",
         measured: [
           {
-            label: "Attendees",
-            note: "On-site guest attendance at Carven (counting record pending confirmation).",
+            label: "400+ Guests",
+            note: "Reported in Gamr’s published campaign recap as event attendance; the available record does not specify whether this was based on check-ins, RSVPs or a door count.",
           },
           {
-            label: "Playlist entries",
-            note: "Entries captured via Spotify’s playlist hub and onsite song registration (export methodology pending confirmation).",
+            label: "1,000+ Playlist entries",
+            note: "Reported as song submissions captured through the Spotify playlist hub and onsite ‘Powered by Music’ playlist-registration booths.",
           },
           {
-            label: "Impressions",
-            note: "Combined Spotify and Gamr digital content across TikTok, Instagram, X and community channels (reporting window pending confirmation).",
+            label: "20M+ Combined digital impressions",
+            note: "Reported as combined impressions from Spotify and Gamr campaign content distributed across TikTok, Instagram, X and Gamr community channels; platform-level exports and deduplication methodology were not available for review.",
           },
         ],
       },
@@ -140,24 +139,23 @@ export const STORIES: Story[] = [
           { value: "22%", label: "Average engagement" },
           { value: "1,200+", label: "Bottles distributed" },
         ],
-        note: "Results as published by Gamr",
-        // TODO: replace provisional notes with confirmed records from Damilola Pedro / campaign owner.
+        note: "Results as published by Gamr (company-reported; not independently verified)",
         measured: [
           {
-            label: "Attendees",
-            note: "On-site event attendance at Carven (check-in record pending confirmation).",
+            label: "500+ Attendees",
+            note: "Reported in Gamr’s published post-event recap as live attendance; the underlying check-in or door-count method was not specified.",
           },
           {
-            label: "Impressions",
-            note: "Digital marketing and creator-led content reach (channel analytics export pending confirmation).",
+            label: "1M+ Impressions",
+            note: "Reported as impressions generated through digital marketing and creator-led campaign content; channel-level analytics and the reporting period were not available for review.",
           },
           {
-            label: "Engagement",
-            note: "Campaign engagement across creator and branded posts (calculation formula pending confirmation).",
+            label: "22% Average engagement",
+            note: "Reported as average engagement across branded campaign posts; the included post set, denominator and calculation formula were not specified.",
           },
           {
-            label: "Bottles",
-            note: "On-site product distribution at Carven (stock reconciliation pending confirmation).",
+            label: "1,200+ Bottles distributed",
+            note: "Reported in the event recap as bottles distributed during the activation; an underlying stock-distribution reconciliation was not available for review.",
           },
         ],
       },

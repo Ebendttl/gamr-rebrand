@@ -6,10 +6,10 @@ Follow these steps in order when cutting `gamr.africa` over to this Vercel proje
 
 Before deploying to production, verify that every intentional placeholder has been replaced with approved copy:
 
-- `src/config/legal.ts`: `entityName` (`Gamr Tech Solutions Limited`) and `rcNumber` (`RC 1818488`) are confirmed; `registeredAddress` (`15 Sobo Arobiodu Street, GRA, Ikeja, Lagos`) and `dataProtectionEmail` (`info@gamr.africa`) are provisional pending CAC/legal confirmation from Eniola/legal. Once confirmed (along with retention wording), set `LEGAL_REVIEW_PENDING = false` in `src/config/legal.ts` to clear the `"Draft for legal review"` banner on `/privacy` and `/terms`.
-- `src/config/stats.ts`: currently `"Company-reported Gamr programme records, through 2026"` — confirm start date and deduplicated participant register with Gamr Lab (Sunday Afariogun) and Eniola.
-- `lib/stories.ts`: replace the provisional `"How we measured"` notes on both case studies (`spotify-gamr-music-meets-gaming` and `prime-hydration-nigeria-launch`) with confirmed methodology records from Damilola Pedro / campaign owners (and Spotify reporting).
-- `app/contact/page.tsx`: the unconfirmed public phone line (`+234 905 570 2309`) is currently omitted; restore it once Eniola / Operations confirms the official company line.
+- `src/config/legal.ts`: `entityName` (`Gamr Tech Solutions Limited`), `rcNumber` (`RC 1818488`), `registeredAddress` (`15 Sobo Arobiodu Street, GRA, Ikeja, Lagos, Nigeria`), and `dataProtectionEmail` (`info@gamr.africa`) reflect the best-fit company records. Keep `LEGAL_REVIEW_PENDING = true` until Eniola/legal confirms the CAC status report address, approved data-protection inbox, and final retention policy; then set `LEGAL_REVIEW_PENDING = false` to clear `"Draft for legal review"` on `/privacy` and `/terms`.
+- `src/config/stats.ts`: `"Cumulative company-reported Gamr programme records, through 2026"`.
+- `lib/stories.ts`: both case studies (`spotify-gamr-music-meets-gaming` and `prime-hydration-nigeria-launch`) label results as company-reported and document the exact scope and gaps from Gamr’s published recaps. Update if Damilola Pedro / campaign owners supply underlying exports later.
+- `app/contact/page.tsx`: phone row omitted (`+234 905 570 2309` unconfirmed; `+234 813 054 8142` is Joyce Ufiobor's Partnerships contact only). Add a general line later only if Operations approves one.
 - Run `pnpm link-check` after building and confirm zero unresolved `TODO`s, broken links, or missing anchors.
 
 ## 2. Attach `gamr.africa` (apex and `www`) to this Vercel project
