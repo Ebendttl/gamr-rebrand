@@ -27,6 +27,25 @@ function json(body: EnquiryResult, status = 200) {
   return Response.json(body, { status });
 }
 
+function wantsJson(request: Request): boolean {
+  return request.headers.get("accept")?.includes("application/json") ?? false;
+}
+
+function redirect303(location: string) {
+  return new Response(null, { status: 303, headers: { Location: location } });
+}
+
+function successUrl(form?: FormName): string {
+  return form ? `/enquiry/sent?form=${form}` : "/enquiry/sent";
+}
+
+function errorUrl(reason: string, form?: FormName, fields?: string[]): string {
+  const params = new URLSearchParams({ reason });
+  if (form) params.set("form", form);
+  if (fields?.length) params.set("fields", fields.join(","));
+  return `/enquiry/error?${params.toString()}`;
+}
+
 const invalid = (errors: Record<string, string>) =>
   json({ ok: false, error: "Please check the highlighted fields.", fieldErrors: errors }, 422);
 
@@ -143,30 +162,46 @@ function confirmation(input: EnquiryInput): { subject: string; text: string } {
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export async function POST(request: Request) {
+  const asJson = wantsJson(request);
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
   if (rateLimited(`request:${ip}`, 30)) {
-    return json({ ok: false, error: "Too many requests from your connection. Please try again in a few minutes." }, 429);
+    return asJson
+      ? json({ ok: false, error: "Too many requests from your connection. Please try again in a few minutes." }, 429)
+      : redirect303(errorUrl("rate_limit"));
   }
   if (Number(request.headers.get("content-length") ?? 0) > MAX_REQUEST_BYTES) {
-    return json({ ok: false, error: "That submission is too large. Files must be 10 MB or smaller." }, 413);
+    return asJson
+      ? json({ ok: false, error: "That submission is too large. Files must be 10 MB or smaller." }, 413)
+      : redirect303(errorUrl("too_large"));
   }
 
   let data: FormData;
   try {
     data = await request.formData();
   } catch {
-    return json({ ok: false, error: "We couldn’t read that submission. Please try again." }, 400);
+    return asJson
+      ? json({ ok: false, error: "We couldn’t read that submission. Please try again." }, 400)
+      : redirect303(errorUrl("bad_request"));
   }
-
-  // Bot signals: honeypot filled in, or submitted faster than a person can type. Pretend it worked so bots learn nothing.
-  const elapsed = Number(data.get(ELAPSED_FIELD));
-  if (String(data.get(HONEYPOT) ?? "") !== "" || !Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) return json({ ok: true });
 
   const formName = data.get("form");
-  if (typeof formName !== "string" || !(formName in SCHEMAS)) {
-    return json({ ok: false, error: "We couldn’t read that submission. Please try again." }, 400);
+  const validForm = typeof formName === "string" && formName in SCHEMAS ? (formName as FormName) : undefined;
+
+  // Bot signals: honeypot filled in, or JS-timed submission faster than a person can type. Pretend it worked so bots learn nothing.
+  const rawElapsed = data.get(ELAPSED_FIELD);
+  const hasElapsed = typeof rawElapsed === "string" && rawElapsed.trim() !== "";
+  const elapsed = Number(rawElapsed);
+  const tooFast = hasElapsed && (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS);
+  if (String(data.get(HONEYPOT) ?? "") !== "" || tooFast) {
+    return asJson ? json({ ok: true }) : redirect303(successUrl(validForm));
   }
-  const form = formName as FormName;
+
+  if (!validForm) {
+    return asJson
+      ? json({ ok: false, error: "We couldn’t read that submission. Please try again." }, 400)
+      : redirect303(errorUrl("bad_request"));
+  }
+  const form = validForm;
   const fields = formToObject(data);
   const parsed = SCHEMAS[form].safeParse(fields);
   const errors = parsed.success ? {} : fieldErrors(parsed.error);
@@ -182,11 +217,17 @@ export async function POST(request: Request) {
     const missing = pitchMaterialsError(Boolean(file), fields.deck_url);
     if (missing) errors.deck_file ??= missing;
   }
-  if (!parsed.success || Object.keys(errors).length) return invalid(errors);
+  if (!parsed.success || Object.keys(errors).length) {
+    if (asJson) return invalid(errors);
+    const reason = fileField && errors[fileField] && file ? (file.size > MAX_UPLOAD_BYTES ? "file_size" : "file_type") : "validation";
+    return redirect303(errorUrl(reason, form, Object.keys(errors)));
+  }
   const input = parsed.data as EnquiryInput;
 
   if (rateLimited(`send:${ip}`)) {
-    return json({ ok: false, error: "Too many messages from your connection. Please try again in a few minutes." }, 429);
+    return asJson
+      ? json({ ok: false, error: "Too many messages from your connection. Please try again in a few minutes." }, 429)
+      : redirect303(errorUrl("rate_limit", form));
   }
 
   const attachments = file ? [{ filename: file.name.slice(0, 120), content: Buffer.from(await file.arrayBuffer()) }] : [];
@@ -200,10 +241,12 @@ export async function POST(request: Request) {
   if (!apiKey) {
     if (process.env.NODE_ENV !== "production") {
       console.info(`[enquiry] RESEND_API_KEY not set; would send to ${routeFor(input)}:\n${subject}\n${text}`);
-      return json({ ok: true });
+      return asJson ? json({ ok: true }) : redirect303(successUrl(form));
     }
     console.error("[enquiry] RESEND_API_KEY is not configured");
-    return json({ ok: false, error: `Sorry, we couldn’t send your message. Please email ${PUBLIC_INBOX}.` }, 500);
+    return asJson
+      ? json({ ok: false, error: `Sorry, we couldn’t send your message. Please email ${PUBLIC_INBOX}.` }, 500)
+      : redirect303(errorUrl("server", form));
   }
 
   const resend = new Resend(apiKey);
@@ -211,7 +254,9 @@ export async function POST(request: Request) {
   const { error } = await resend.emails.send({ from, to: inboxFor(input), replyTo: input.email, subject, text, html, attachments });
   if (error) {
     console.error("[enquiry] Resend error", error);
-    return json({ ok: false, error: `Sorry, we couldn’t send your message. Please try again or email ${PUBLIC_INBOX}.` }, 502);
+    return asJson
+      ? json({ ok: false, error: `Sorry, we couldn’t send your message. Please try again or email ${PUBLIC_INBOX}.` }, 502)
+      : redirect303(errorUrl("server", form));
   }
 
   // Best effort: the enquiry has already reached the team, so a failed confirmation isn’t shown as an error.
@@ -219,5 +264,5 @@ export async function POST(request: Request) {
   const sent = await resend.emails.send({ from, to: input.email, replyTo: PUBLIC_INBOX, ...receipt });
   if (sent.error) console.error("[enquiry] Confirmation email failed", sent.error);
 
-  return json({ ok: true });
+  return asJson ? json({ ok: true }) : redirect303(successUrl(form));
 }

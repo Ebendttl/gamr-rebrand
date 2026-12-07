@@ -22,6 +22,7 @@ import { StoryCard } from "@/components/StoryCard";
 import { TextLink } from "@/components/TextLink";
 import { img, type ImageSrc } from "@/lib/images";
 import { STORIES } from "@/lib/stories";
+import { LAB_TRAINED_SOURCE } from "@/src/config/stats";
 
 const LOGOS: Logo[] = [
   { name: "Google", src: "/assets/logos/google-white.png", width: 94, height: 96 },
@@ -132,7 +133,7 @@ const GAMES: {
   {
     title: "AfroDrive",
     src: img.afro,
-    alt: "AfroDrive gameplay",
+    alt: "AfroDrive illustration: a yellow bus on an African city street",
     tone: "live",
     status: "Live on Roblox",
     text: "Start your journey as a local bus driver and build your own transport empire across vibrant African-inspired cities.",
@@ -142,7 +143,7 @@ const GAMES: {
   {
     title: "My City Life",
     src: img.mcl1,
-    alt: "My City Life gameplay",
+    alt: "My City Life screenshot: a player outside their room near 74th St in Jackson Heights",
     tone: "live",
     status: "Live on web",
     text: "A free life sim in a low-poly New York City: hustle, commute, make rent and vote alongside real players.",
@@ -152,7 +153,7 @@ const GAMES: {
   {
     title: "Crossroads: Lagos Stories",
     src: img.crossroads,
-    alt: "Crossroads: Lagos Stories gameplay",
+    alt: "Crossroads: Lagos Stories concept illustration",
     tone: "dev",
     status: "In development",
     text: "A narrative game of decision-based storytelling, drawn from the lives of young Nigerians.",
@@ -292,7 +293,7 @@ export default function HomePage() {
               Gamr publishes its own games and selectively partners with African studios, with a support package agreed for each title.
             </Body>
             <ButtonGroup>
-              <Button href="/games">See What We’ve Published</Button>
+              <Button href="/games">Explore Our Games</Button>
               <Button href="/publishing#pitch" variant="ghost">
                 Pitch a Game
               </Button>
@@ -333,7 +334,7 @@ export default function HomePage() {
           <div className="flex-[1_1_420px]">
             <ImageBlock
               src={img.labRoom}
-              alt="Guests and learners at the Lab workstations during the launch"
+              alt="Photo of guests and learners at the Lab workstations during the launch"
               className="border border-line md:h-[500px]"
               position="center 60%"
             />
@@ -343,7 +344,7 @@ export default function HomePage() {
             <H2>Turn players into builders.</H2>
             <Body>Practical skills, mentorship and production sprints that lead to real projects and industry pathways.</Body>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <Stat value="1,350+" label="People trained" source="Source: gamr.africa homepage, 2026" />
+              <Stat value="1,350+" label="People trained" source={LAB_TRAINED_SOURCE} />
               <Stat value="4" label="Lab partners" source="French Embassy, NSC, HP, Unreal Engine · UNILAG, 2025" />
             </div>
             <ButtonGroup>

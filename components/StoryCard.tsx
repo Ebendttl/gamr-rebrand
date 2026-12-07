@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { storyHref, type Story } from "@/lib/stories";
+import { storyDateLabel, storyHref, type Story } from "@/lib/stories";
 import { CardTitle } from "./CardTitle";
 import { ImageBlock } from "./ImageBlock";
 import { Mono } from "./Mono";
@@ -18,7 +18,7 @@ export function StoryCard({ story }: { story: Story }) {
       <div className="flex flex-col gap-3 p-6">
         <Mono tone="blue">{story.kind}</Mono>
         <CardTitle size={20}>{story.title}</CardTitle>
-        <Mono>{story.date}</Mono>
+        <Mono>{storyDateLabel(story)}</Mono>
       </div>
     </Link>
   );

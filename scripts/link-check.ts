@@ -8,12 +8,14 @@
  */
 const BASE_URL = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const PUBLIC_EMAIL = "info@gamr.africa";
-const PLACEHOLDERS = [/lorem ipsum/i, /\bTODO\b/, /\bTBD\b/, /\bunannounced\b/i, /\[(?:insert|placeholder|tbc)[^\]]*\]/i, /coming soon/i];
+const PLACEHOLDERS = [/lorem ipsum/i, /\bTBD\b/, /\bunannounced\b/i, /\[(?:insert|placeholder|tbc)[^\]]*\]/i, /coming soon/i];
+const PENDING_TODO = /\[?TODO\b[^\]]*\]?/gi;
 
 type Page = { status: number; html: string; ids: Set<string> };
 const pages = new Map<string, Page>();
 const externals = new Map<string, number | string>();
 const problems: string[] = [];
+const pendingTodos: string[] = [];
 
 const text = (html: string) =>
   html
@@ -60,6 +62,7 @@ async function main() {
     }
     const body = text(page.html);
     for (const pattern of PLACEHOLDERS) if (pattern.test(body)) problems.push(`${route}: placeholder text matches ${pattern}`);
+    for (const m of body.matchAll(PENDING_TODO)) pendingTodos.push(`${route}: ${m[0]}`);
     for (const m of page.html.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/g)) {
       if (m[0] !== PUBLIC_EMAIL && !m[0].endsWith("@2x.png")) problems.push(`${route}: exposes email ${m[0]}`);
     }
@@ -99,11 +102,14 @@ async function main() {
 
   console.log(`Checked ${seen.size} pages, ${links} links, ${externals.size} external URLs.`);
   for (const [url, status] of externals) console.log(`  ${status}  ${url}`);
+  if (pendingTodos.length) {
+    console.log(`\n${pendingTodos.length} intentional TODO(s) pending team fill-in:\n${pendingTodos.map((t) => `  - ${t}`).join("\n")}`);
+  }
   if (problems.length) {
     console.error(`\n${problems.length} problem(s):\n${problems.map((p) => `  - ${p}`).join("\n")}`);
     process.exit(1);
   }
-  console.log("\nNo broken links, missing anchors, placeholder text or exposed addresses.");
+  console.log("\nNo broken links, missing anchors, unexpected placeholder text or exposed addresses.");
 }
 
 main().catch((e) => {

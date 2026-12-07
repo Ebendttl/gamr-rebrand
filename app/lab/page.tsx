@@ -18,11 +18,12 @@ import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Stat } from "@/components/Stat";
 import { img } from "@/lib/images";
+import { LAB_TRAINED_SOURCE } from "@/src/config/stats";
 
 type Feature = { icon: IconName; title: string; text: string };
 
 const STATS = [
-  { value: "1,350+", label: "People trained", source: "Source: gamr.africa homepage, 2026" },
+  { value: "1,350+", label: "People trained", source: LAB_TRAINED_SOURCE },
   { value: "4", label: "Lab partners", source: "French Embassy, NSC, HP, Unreal Engine" },
   { value: "20.03.25", label: "Lab opened at the University of Lagos", source: "UNILAG Guest Houses, Akoka" },
 ];
@@ -160,13 +161,13 @@ export default function LabPage() {
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           <ImageBlock
             src={img.labTalk}
-            alt="A session at the Lab, with a speaker presenting to guests at the workstations"
+            alt="Photo of a session at the Lab, with a speaker presenting to guests at the workstations"
             className="border border-line md:h-[380px]"
             position="center 45%"
           />
           <ImageBlock
             src={img.labEmpty}
-            alt="The Lab room: rows of workstations in front of a game-themed mural"
+            alt="Photo of the Lab room: rows of workstations in front of a game-themed mural"
             className="border border-line md:h-[380px]"
             position="center 55%"
           />

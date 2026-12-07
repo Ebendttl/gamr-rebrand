@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { LegalDoc, LegalSection } from "@/components/LegalDoc";
+import { LegalDoc, LegalIdentityDetails, LegalSection } from "@/components/LegalDoc";
 import { pageMetadata } from "@/lib/site";
+import { LEGAL_IDENTITY, isTodoValue } from "@/src/config/legal";
 
 export const metadata = pageMetadata(
   "/privacy",
@@ -9,13 +10,24 @@ export const metadata = pageMetadata(
 );
 
 export default function PrivacyPage() {
+  const dpContact = isTodoValue(LEGAL_IDENTITY.dataProtectionEmail) ? (
+    <span>
+      {LEGAL_IDENTITY.dataProtectionEmail} (or <a href="mailto:info@gamr.africa">info@gamr.africa</a>)
+    </span>
+  ) : (
+    <a href={`mailto:${LEGAL_IDENTITY.dataProtectionEmail}`}>{LEGAL_IDENTITY.dataProtectionEmail}</a>
+  );
+
   return (
     <LegalDoc title="Privacy policy" updated="30 November 2026">
-      <LegalSection title="About this policy">
+      <LegalSection title="About this policy and data controller">
         <p>
-          This policy explains what personal data Gamr (“Gamr”, “we”, “us”) collects through gamr.africa, why we collect it, who processes
-          it for us and the rights you have. Gamr is the controller of this data. Questions go to{" "}
-          <a href="mailto:info@gamr.africa">info@gamr.africa</a>.
+          This policy explains what personal data, pitch files and IP declarations Gamr (“Gamr”, “we”, “us”) collects through gamr.africa,
+          why we collect them, where they are stored, how long they are kept, who sees them and the rights you have.
+        </p>
+        <LegalIdentityDetails />
+        <p>
+          Data-protection enquiries go to {dpContact}. General enquiries go to <a href="mailto:info@gamr.africa">info@gamr.africa</a>.
         </p>
       </LegalSection>
 
@@ -26,13 +38,14 @@ export default function PrivacyPage() {
         </p>
         <p>
           <strong>Brief form.</strong> What your brief is about, your company or agency, name, email address, phone number, objective,
-          audience and market, the capability you need, timing, budget range, any brief you upload and how you will measure success.
+          audience and market, the capability you need, timing, budget range, any brief file you upload (up to 10 MB) and how you will
+          measure success.
         </p>
         <p>
           <strong>Pitch form.</strong> Your studio or team name and location, your name, role, email address and phone number, team details,
-          the game’s title, hook, target audience and platforms, your pitch deck (uploaded or linked), links to a gameplay video and a
-          playable build with any access notes, your roadmap, budget and funding request, the support you want, traction or test data, and
-          your IP declaration and notes.
+          the game’s title, hook, target audience and platforms, your pitch deck (uploaded file up to 10 MB or external link), links to a
+          gameplay video and a playable build with any access notes, your roadmap, budget and funding request, the support you want,
+          traction or test data, and your IP ownership declaration and IP notes.
         </p>
         <p>
           <strong>Every form</strong> also records your agreement to this policy and uses spam checks: a hidden field, how long the form was
@@ -47,7 +60,7 @@ export default function PrivacyPage() {
       <LegalSection title="Why we use it">
         <ul>
           <li>To reply to you and route your enquiry to the team that handles it.</li>
-          <li>To review game pitches and consider brand briefs and partnership requests.</li>
+          <li>To review game pitches, pitch files and IP declarations, and to consider brand briefs and partnership requests.</li>
           <li>To send you an email confirming we received your submission.</li>
           <li>To protect the forms from spam and abuse, and to keep the site running and secure.</li>
         </ul>
@@ -61,8 +74,8 @@ export default function PrivacyPage() {
             this does not affect processing that has already happened.
           </li>
           <li>
-            <strong>Steps before a contract</strong>: when you pitch a game or send a brief, we use your details to consider a possible
-            agreement with you.
+            <strong>Steps before a contract</strong>: when you pitch a game or send a brief, we use your details, pitch materials and IP
+            declaration to consider a possible agreement with you.
           </li>
           <li>
             <strong>Legitimate interests</strong>: to run and secure the website and to prevent spam.
@@ -70,18 +83,25 @@ export default function PrivacyPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection title="Who processes it">
+      <LegalSection title="Where it’s stored and who sees it">
         <ul>
           <li>
-            <strong>Resend</strong> delivers form submissions to our team inboxes and sends your confirmation email. It processes the
-            content of your submission on our behalf.
+            <strong>Team email inboxes via Resend</strong>: the website does not store form entries, pitch files or IP declarations in a
+            database or public file bucket. Resend delivers each submission—and any uploaded pitch deck or brief file as an email
+            attachment—directly to the routed Gamr team inbox, and sends your confirmation email. External links you include (such as Google
+            Drive, YouTube or a playable build) stay where you host them.
           </li>
           <li>
-            <strong>Vercel</strong> hosts the website and processes the technical data described above.
+            <strong>Vercel</strong> hosts the website, runs the form handler and processes the technical request logs described above.
           </li>
           <li>
-            <strong>Our team</strong>: each submission goes only to the team that handles it. Pitches are reviewed only by Gamr’s publishing
-            team and are never shared outside Gamr without your permission.
+            <strong>Temporary server memory</strong> holds your IP address for rate limiting only and clears automatically after about ten
+            minutes.
+          </li>
+          <li>
+            <strong>Who sees your submission</strong>: each submission goes only to the Gamr team inbox that handles that intent. Game
+            pitches, uploaded pitch files and IP declarations are seen only by Gamr’s publishing team and are never shared outside Gamr
+            without your permission.
           </li>
         </ul>
         <p>
@@ -99,9 +119,9 @@ export default function PrivacyPage() {
 
       <LegalSection title="How long we keep it">
         <p>
-          We keep enquiries, briefs and pitches only for as long as we need them to respond, to consider your proposal and to keep a record
-          of our dealings with you, and then delete them. Spam-check data held in memory is cleared after about ten minutes. Hosting logs
-          are kept by Vercel for a limited period.
+          We keep enquiries, brand briefs, game pitches, uploaded pitch files and IP declarations in our team inboxes only for as long as we
+          need them to respond, to consider your proposal and to keep a record of our dealings with you, and then delete them. Spam-check
+          data held in server memory is cleared after about ten minutes. Hosting logs are kept by Vercel for a limited period.
         </p>
       </LegalSection>
 
@@ -120,16 +140,13 @@ export default function PrivacyPage() {
           You can also complain to the Nigeria Data Protection Commission. If you are in the European Union, you have the equivalent rights
           under the General Data Protection Regulation (GDPR) and can complain to the data protection authority where you live.
         </p>
-        <p>
-          To use any of these rights, email <a href="mailto:info@gamr.africa">info@gamr.africa</a>. We will reply within the time the law
-          allows.
-        </p>
+        <p>To use any of these rights, contact {dpContact}. We will reply within the time the law allows.</p>
       </LegalSection>
 
       <LegalSection title="Security">
         <p>
-          The site is served over HTTPS, form submissions are checked before they are processed, and access to submissions is limited to the
-          team that handles them.
+          The site is served over HTTPS, form submissions and file uploads are checked before they are processed, and access to submissions
+          is limited to the team that handles them.
         </p>
       </LegalSection>
 
@@ -139,8 +156,9 @@ export default function PrivacyPage() {
 
       <LegalSection title="Changes and contact">
         <p>
-          If we change this policy, we will update the date at the top. Contact us at <a href="mailto:info@gamr.africa">info@gamr.africa</a>{" "}
-          or at UNILAG Guesthouse, University of Lagos, Lagos, Nigeria. See also our <Link href="/terms">terms of use</Link>.
+          If we change this policy, we will update the date at the top. Data-protection contact: {dpContact}. General contact:{" "}
+          <a href="mailto:info@gamr.africa">info@gamr.africa</a> or UNILAG Guesthouse, University of Lagos, Lagos, Nigeria. See also our{" "}
+          <Link href="/terms">terms of use</Link>.
         </p>
       </LegalSection>
     </LegalDoc>

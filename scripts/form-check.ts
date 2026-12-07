@@ -106,6 +106,120 @@ async function main() {
     await expect(page.getByRole("link", { name: "privacy policy" })).toHaveAttribute("href", "/privacy");
   });
 
+  // No-JS checks: disable JavaScript and verify every form submits via POST /api/enquiry with 303 and nothing in the URL.
+  const noJsContext = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+  const noJsPage = await noJsContext.newPage();
+
+  const attachTracker = (target: Page) => {
+    const requests: { method: string; url: string }[] = [];
+    const apiStatuses: number[] = [];
+    target.on("request", (req) => requests.push({ method: req.method(), url: req.url() }));
+    target.on("response", (res) => {
+      if (new URL(res.url()).pathname === "/api/enquiry") apiStatuses.push(res.status());
+    });
+    return { requests, apiStatuses };
+  };
+
+  await step("no-JS contact: renders method=post action=/api/enquiry, submits POST, 303 redirects with no user data in URL", async () => {
+    const { requests, apiStatuses } = attachTracker(noJsPage);
+    await noJsPage.goto(`${BASE_URL}/contact`);
+    const form = noJsPage.locator('form[action="/api/enquiry"]');
+    await expect(form).toHaveAttribute("method", /post/i);
+    await noJsPage.getByLabel("I want to…", { exact: true }).selectOption("press");
+    await noJsPage.getByLabel("Your name", { exact: true }).fill("NoJS Tester");
+    await noJsPage.getByLabel("Email", { exact: true }).fill("nojs@example.com");
+    await noJsPage.getByLabel("Message", { exact: true }).fill("Testing without JavaScript");
+    await noJsPage.getByLabel(/I agree to the/).check();
+    await Promise.all([noJsPage.waitForURL(/\/enquiry\/(sent|error)/), noJsPage.getByRole("button", { name: "Send Message" }).click()]);
+
+    expect(requests.some((r) => r.method === "POST" && new URL(r.url).pathname === "/api/enquiry")).toBe(true);
+    expect(requests.filter((r) => r.method === "GET" && new URL(r.url).pathname === "/contact" && new URL(r.url).search !== "")).toEqual(
+      [],
+    );
+    expect(apiStatuses).toContain(303);
+    expect(noJsPage.url()).toContain("/enquiry/sent?form=contact");
+    expect(noJsPage.url()).not.toContain("nojs@example.com");
+    expect(noJsPage.url()).not.toContain("NoJS");
+    expect(noJsPage.url()).not.toContain("Testing");
+    await expect(noJsPage.getByRole("heading", { name: "Received." })).toBeVisible();
+  });
+
+  await step("no-JS contact (invalid): submits POST, 303 redirects to error page with no user data in URL", async () => {
+    const { requests, apiStatuses } = attachTracker(noJsPage);
+    await noJsPage.goto(`${BASE_URL}/contact`);
+    await noJsPage.getByLabel("Your name", { exact: true }).fill("Secret Name");
+    await Promise.all([noJsPage.waitForURL(/\/enquiry\/error/), noJsPage.getByRole("button", { name: "Send Message" }).click()]);
+
+    expect(requests.some((r) => r.method === "POST" && new URL(r.url).pathname === "/api/enquiry")).toBe(true);
+    expect(apiStatuses).toContain(303);
+    expect(noJsPage.url()).toContain("/enquiry/error");
+    expect(noJsPage.url()).not.toContain("Secret");
+  });
+
+  await step(
+    "no-JS brief: renders method=post action=/api/enquiry, submits multipart POST, 303 redirects with no user data in URL",
+    async () => {
+      const { requests, apiStatuses } = attachTracker(noJsPage);
+      await noJsPage.goto(`${BASE_URL}/for-brands#brief`);
+      const form = noJsPage.locator('form[action="/api/enquiry"]');
+      await expect(form).toHaveAttribute("method", /post/i);
+      await noJsPage.getByLabel("Company or agency", { exact: true }).fill("NoJS Brand");
+      await noJsPage.getByLabel("Your name", { exact: true }).fill("Ada Brief");
+      await noJsPage.getByLabel("Email", { exact: true }).fill("brief@example.com");
+      await noJsPage.getByLabel("Objective", { exact: true }).fill("Launch campaign without JS");
+      await noJsPage.getByLabel("Existing brief (upload)", { exact: true }).setInputFiles(deck);
+      await noJsPage.getByLabel(/I agree to the/).check();
+      await Promise.all([noJsPage.waitForURL(/\/enquiry\/(sent|error)/), noJsPage.getByRole("button", { name: "Send Brief" }).click()]);
+
+      expect(requests.some((r) => r.method === "POST" && new URL(r.url).pathname === "/api/enquiry")).toBe(true);
+      expect(
+        requests.filter((r) => r.method === "GET" && new URL(r.url).pathname === "/for-brands" && new URL(r.url).search !== ""),
+      ).toEqual([]);
+      expect(apiStatuses).toContain(303);
+      expect(noJsPage.url()).toContain("/enquiry/sent?form=brief");
+      expect(noJsPage.url()).not.toContain("NoJS");
+      expect(noJsPage.url()).not.toContain("brief@example.com");
+      await expect(noJsPage.getByRole("heading", { name: "Received." })).toBeVisible();
+    },
+  );
+
+  await step(
+    "no-JS pitch: renders method=post action=/api/enquiry, shows all fields via noscript, submits POST with nothing in query string",
+    async () => {
+      const { requests, apiStatuses } = attachTracker(noJsPage);
+      await noJsPage.goto(`${BASE_URL}/publishing/pitch`);
+      const form = noJsPage.locator('form[action="/api/enquiry"]');
+      await expect(form).toHaveAttribute("method", /post/i);
+      await noJsPage.getByLabel("Studio or team name", { exact: true }).fill("NoJS Studio");
+      await noJsPage.getByLabel("Your name", { exact: true }).fill("Ada Pitch");
+      await noJsPage.getByLabel("Email", { exact: true }).fill("pitch@example.com");
+      await noJsPage.getByLabel("Team", { exact: true }).fill("Two developers");
+      await noJsPage.getByLabel("Game title", { exact: true }).fill("NoJS Quest");
+      await noJsPage.getByLabel("One-sentence hook", { exact: true }).fill("A quest tested without JS.");
+      await noJsPage.getByLabel("Target audience", { exact: true }).fill("Players");
+      await noJsPage.getByLabel("Roblox", { exact: true }).check();
+      await noJsPage.getByLabel("Pitch deck (upload)", { exact: true }).setInputFiles(deck);
+      await noJsPage.getByLabel("Gameplay video link", { exact: true }).fill("https://www.youtube.com/watch?v=test");
+      await noJsPage.getByLabel("Private playable build link", { exact: true }).fill("https://example.com/build");
+      await noJsPage.getByLabel("Roadmap, budget and funding request", { exact: true }).fill("Six months.");
+      await noJsPage.getByLabel("Playtesting and QA", { exact: true }).check();
+      await noJsPage.getByLabel(/We own, or have the rights to/).check();
+      await noJsPage.getByLabel(/I agree to the/).check();
+      await Promise.all([noJsPage.waitForURL(/\/enquiry\/(sent|error)/), noJsPage.getByRole("button", { name: "Send Pitch" }).click()]);
+
+      expect(requests.some((r) => r.method === "POST" && new URL(r.url).pathname === "/api/enquiry")).toBe(true);
+      expect(
+        requests.filter((r) => r.method === "GET" && new URL(r.url).pathname === "/publishing/pitch" && new URL(r.url).search !== ""),
+      ).toEqual([]);
+      expect(apiStatuses).toContain(303);
+      expect(noJsPage.url()).toContain("/enquiry/sent?form=pitch");
+      expect(noJsPage.url()).not.toContain("NoJS");
+      expect(noJsPage.url()).not.toContain("pitch@example.com");
+      await expect(noJsPage.getByRole("heading", { name: "Received." })).toBeVisible();
+    },
+  );
+
+  await noJsContext.close();
   await browser.close();
   console.log(`\n${results.length} checks passed.`);
 }

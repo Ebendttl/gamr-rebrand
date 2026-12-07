@@ -23,9 +23,27 @@ import { img, type ImageSrc } from "@/lib/images";
 const ROBLOX_AFRODRIVE = "https://www.roblox.com/games/122444818290399";
 
 const SLATE: SlateGame[] = [
-  { title: "AfroDrive", src: img.afro, status: "Live on Roblox", tone: "live" },
-  { title: "My City Life", src: img.mcl1, status: "Live on web", tone: "live" },
-  { title: "Crossroads", src: img.crossroads, status: "In development", tone: "dev" },
+  {
+    title: "AfroDrive",
+    src: img.afro,
+    alt: "AfroDrive illustration: a yellow bus on an African city street",
+    status: "Live on Roblox",
+    tone: "live",
+  },
+  {
+    title: "My City Life",
+    src: img.mcl1,
+    alt: "My City Life screenshot: a player outside their room near 74th St in Jackson Heights",
+    status: "Live on web",
+    tone: "live",
+  },
+  {
+    title: "Crossroads",
+    src: img.crossroads,
+    alt: "Crossroads: Lagos Stories concept illustration",
+    status: "In development",
+    tone: "dev",
+  },
 ];
 
 type Tile = { title: string; src: ImageSrc; alt: string; status: string; tone: BadgeTone; text: string; meta: string };
@@ -34,7 +52,7 @@ const LIBRARY: Tile[] = [
   {
     title: "AfroDrive",
     src: img.afro,
-    alt: "AfroDrive",
+    alt: "AfroDrive illustration: a yellow bus on an African city street",
     status: "Live on Roblox",
     tone: "live",
     text: "Start your journey as a local bus driver and build your own transport empire across vibrant African-inspired cities.",
@@ -43,7 +61,7 @@ const LIBRARY: Tile[] = [
   {
     title: "My City Life: New York",
     src: img.mcl1,
-    alt: "My City Life: New York",
+    alt: "My City Life screenshot: a player outside their room near 74th St in Jackson Heights",
     status: "Live on web",
     tone: "live",
     text: "A free life sim in a low-poly New York City: hustle, commute, make rent and vote alongside real players.",
@@ -55,7 +73,7 @@ const NEXT: Tile[] = [
   {
     title: "Crossroads: Lagos Stories",
     src: img.crossroads,
-    alt: "Crossroads: Lagos Stories",
+    alt: "Crossroads: Lagos Stories concept illustration",
     status: "In development",
     tone: "dev",
     text: "A narrative game of decision-based storytelling, drawn from the lives of young Nigerians.",
@@ -72,7 +90,7 @@ const SLIDES: Slide[] = [
   "Development and coding",
   "Testing and feedback",
   "Launch and growth",
-].map((alt, i) => ({ src: `/assets/slides/idea-to-launch-${i + 1}.jpg`, alt }));
+].map((label, i) => ({ src: `/assets/slides/idea-to-launch-${i + 1}.jpg`, alt: `Gamr Studios graphic slide: ${label}` }));
 
 const MAKE: { icon: IconName; title: string; text: string }[] = [
   { icon: "spark", title: "Original IP", text: "Games Gamr starts, owns and controls." },
@@ -152,7 +170,7 @@ export default function GamesPage() {
           <div className="flex-[1.3_1_460px]">
             <ImageBlock
               src={img.afro}
-              alt="Illustration of a yellow bus on an African city street, inspired by AfroDrive"
+              alt="AfroDrive illustration: a yellow bus on an African city street"
               className="border border-line md:h-[480px]"
             />
           </div>
@@ -207,19 +225,19 @@ export default function GamesPage() {
           </div>
           <ImageBlock
             src={img.mcl1}
-            alt="My City Life: a player outside their room near 74th St in Jackson Heights"
+            alt="My City Life screenshot: a player outside their room near 74th St in Jackson Heights"
             sizes="(min-width: 1280px) 1120px, 100vw"
             className="border border-line md:h-[460px]"
           />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <ImageBlock
               src={img.mcl2}
-              alt="My City Life: the in-game phone with apps for rent, transit and more"
+              alt="My City Life screenshot: the in-game phone with apps for rent, transit and more"
               className="border border-line md:h-[300px]"
             />
             <ImageBlock
               src={img.mcl3}
-              alt="My City Life: the in-game transit map of New York"
+              alt="My City Life screenshot: the in-game transit map of New York"
               className="border border-line md:h-[300px]"
             />
           </div>
@@ -230,7 +248,7 @@ export default function GamesPage() {
         <SectionHeading
           eyebrow="Our games"
           title="The library."
-          lead="Every title we’ve shipped or are about to, the platform it’s on and where to play it."
+          lead="Every title we’ve shipped or are currently developing, the platform it’s on and where to play it."
         />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {LIBRARY.map((t) => (

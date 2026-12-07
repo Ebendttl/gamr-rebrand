@@ -15,7 +15,7 @@ import { Stat } from "@/components/Stat";
 import { StoryCard } from "@/components/StoryCard";
 import { TextLink } from "@/components/TextLink";
 import { pageMetadata } from "@/lib/site";
-import { STORIES, getStory, relatedStories, storyHref, type StoryBlock } from "@/lib/stories";
+import { STORIES, getStory, relatedStories, storyDateLabel, storyHref, type StoryBlock } from "@/lib/stories";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,7 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const story = getStory((await params).slug);
   if (!story) return {};
   const meta = pageMetadata(storyHref(story.slug), story.title, story.description);
-  return { ...meta, openGraph: { ...meta.openGraph, type: "article", images: [{ url: story.src, alt: story.alt }] } };
+  const images = [{ url: story.src, alt: story.alt }];
+  return {
+    ...meta,
+    openGraph: { ...meta.openGraph, type: "article", images },
+    twitter: { ...meta.twitter, images },
+  };
 }
 
 const BODY = "m-0 max-w-[680px] text-[17px] leading-[1.7] text-soft";
@@ -70,6 +75,20 @@ function Block({ block }: { block: StoryBlock }) {
             ))}
           </div>
           {block.note && <Mono size={10}>{block.note}</Mono>}
+          {block.measured && (
+            <div className="mt-1 max-w-[680px] border-t border-line pt-4">
+              <div className="mb-2">
+                <Mono size={10}>How we measured</Mono>
+              </div>
+              <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[14px] leading-[1.5] text-muted">
+                {block.measured.map((m) => (
+                  <li key={m.label}>
+                    <span className="text-soft">{m.label}:</span> {m.note}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       );
     case "quote":
@@ -119,7 +138,13 @@ export default async function StoryPage({ params }: Props) {
                 {story.kind}
               </Mono>
               <span aria-hidden="true" className="h-px w-6 bg-line-strong" />
-              <Mono size={12}>{story.date}</Mono>
+              <Mono size={12}>{storyDateLabel(story)}</Mono>
+              {story.campaign && (
+                <>
+                  <span aria-hidden="true" className="h-px w-6 bg-line-strong" />
+                  <Mono size={12}>{`Campaign: ${story.campaign}`}</Mono>
+                </>
+              )}
             </div>
             <div className="max-w-[1000px]">
               <DocTitle>{story.title}</DocTitle>

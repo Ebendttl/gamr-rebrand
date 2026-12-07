@@ -63,7 +63,11 @@ export function useEnquiry(form: FormName, { onErrors }: { onErrors?: (errors: R
     setState({ status: "pending" });
     let result: EnquiryResult;
     try {
-      const res = await fetch("/api/enquiry", { method: "POST", body: data });
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
       if (res.status === 413) {
         // The hosting platform can reject large uploads before they reach the form handler.
         const fileField = FILE_FIELD[form];

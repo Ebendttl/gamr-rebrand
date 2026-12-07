@@ -19,7 +19,7 @@ export function ContactForm() {
   }, []);
 
   return (
-    <form className="flex flex-wrap gap-5" onSubmit={onSubmit} onFocus={prefetch} noValidate>
+    <form className="flex flex-wrap gap-5" method="post" action="/api/enquiry" onSubmit={onSubmit} onFocus={prefetch} noValidate>
       <input type="hidden" name="form" value="contact" />
       <Honeypot />
       <Field id="c1" label="I want to…" basis={FULL} error={e.intent}>
