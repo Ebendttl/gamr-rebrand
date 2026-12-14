@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/site";
+import { AlumniGrid } from "@/components/AlumniGrid";
 import { Badge, type BadgeTone } from "@/components/Badge";
 import { Button, type ButtonVariant } from "@/components/Button";
 import { ButtonGroup } from "@/components/ButtonGroup";
@@ -81,21 +82,6 @@ const SKILLS: Feature[] = [
   { icon: "cube", title: "3D worlds", text: "Modelling and environment building." },
   { icon: "users", title: "Production and teamwork", text: "Shipping as a team, on a schedule." },
   { icon: "spark", title: "Creative technology", text: "Tools and practice around games." },
-];
-
-const ALUMNI = [
-  "Roblox developer",
-  "Game designer",
-  "3D artist",
-  "UI/UX designer",
-  "Gameplay programmer",
-  "Level designer",
-  "Animator",
-  "Esports producer",
-  "Sound designer",
-  "Narrative designer",
-  "Technical artist",
-  "Community lead",
 ];
 
 const PARTNERSHIPS: Feature[] = [
@@ -216,18 +202,7 @@ export default function LabPage() {
 
       <Section tone="alt" id="talent">
         <SectionHeading eyebrow="Talent" title="The alumni library." lead="Graduates, their skills and what they’ve built." />
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-6">
-          {ALUMNI.map((role) => (
-            <div key={role} className="flex flex-col border border-line bg-surface">
-              <div className="aspect-[1/1] bg-field bg-grid" aria-hidden="true" />
-              <div className="flex flex-col gap-1.5 px-3.5 py-3">
-                <Mono size={10} tone="white">
-                  {role}
-                </Mono>
-              </div>
-            </div>
-          ))}
-        </div>
+        <AlumniGrid />
         <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
           <p className="m-0 max-w-[620px] text-[14px] leading-[1.6] text-muted">
             Profiles appear only with each graduate’s consent. Stories are drafted with AI and approved by the graduate before publishing.
