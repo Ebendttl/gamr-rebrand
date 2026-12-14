@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { DEFAULT_POSITION, GRADUATES } from "@/src/data/alumni";
+import { DEFAULT_OVERLAY, DEFAULT_POSITION, GRADUATES } from "@/src/data/alumni";
 import { Icon } from "./Icon";
 import { Mono } from "./Mono";
 
@@ -9,9 +9,9 @@ const TILE = "flex flex-col border border-line bg-surface";
 /** Shared by the photo and the overlay: ease back to full colour on hover or keyboard focus, colour on touch. */
 const EASE = "transition-[filter,opacity] duration-300 motion-reduce:transition-none";
 
-/** Fixed-height label area so every tile in a row lines up even when a name or role wraps to two lines. */
+/** Label area sized to the tallest label (a two-line name plus the role) so every tile in a row lines up. */
 function Label({ children }: { children: ReactNode }) {
-  return <div className="box-border flex min-h-[92px] flex-1 flex-col gap-1.5 px-3.5 py-3">{children}</div>;
+  return <div className="box-border flex min-h-[84px] flex-1 flex-col gap-1.5 px-3.5 py-4">{children}</div>;
 }
 
 /**
@@ -34,7 +34,8 @@ export function AlumniGrid() {
             />
             <div
               aria-hidden="true"
-              className={`absolute inset-0 bg-black/10 group-hover:opacity-0 group-focus-visible:opacity-0 [@media(hover:none)]:opacity-0 ${EASE}`}
+              style={{ backgroundColor: `rgba(0, 0, 0, ${g.overlay ?? DEFAULT_OVERLAY})` }}
+              className={`absolute inset-0 group-hover:opacity-0 group-focus-visible:opacity-0 [@media(hover:none)]:opacity-0 ${EASE}`}
             />
           </div>
           <Label>
