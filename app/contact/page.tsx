@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/site";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { GRADUATES } from "@/src/data/alumni";
 import { Button, type ButtonVariant } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { CardTitle } from "@/components/CardTitle";
@@ -95,7 +96,7 @@ export default function ContactPage() {
             <p className="m-0 max-w-[520px] text-[16px] leading-[1.6] text-muted">
               Choose what it’s about and your message goes straight to the team that owns it, not a shared inbox.
             </p>
-            <ContactForm />
+            <ContactForm alumni={Object.fromEntries(GRADUATES.map((g) => [g.slug, g.name]))} />
           </div>
           <div className="flex flex-[1_1_340px] flex-col gap-6">
             <Eyebrow>Find us</Eyebrow>
