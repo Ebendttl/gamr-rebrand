@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CONTACT_INTENTS } from "@/lib/enquiry-options";
 import { CONTROL, Consent, Field, FormStatus, Honeypot, Submit, invalid } from "./fields";
 import { useEnquiry } from "./useEnquiry";
@@ -8,15 +8,30 @@ import { useEnquiry } from "./useEnquiry";
 const HALF = "flex-[1_1_240px]";
 const FULL = "flex-[1_1_100%]";
 
+type Props = {
+  /** Graduate names by slug: `/contact?intent=hire&alumni=<slug>` prefills the message with that graduate's name. */
+  alumni?: Record<string, string>;
+};
+
 /** Contact form, routed by "I want to…". `/contact?intent=pitch` (hire, lab, brief…) preselects the option. */
-export function ContactForm() {
+export function ContactForm({ alumni = {} }: Props) {
   const { state, onSubmit, prefetch, fieldErrors: e, pending } = useEnquiry("contact");
   const [intent, setIntent] = useState<string>(CONTACT_INTENTS[0].value);
 
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
   useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("intent");
+    const query = new URLSearchParams(window.location.search);
+    const wanted = query.get("intent");
     if (wanted && CONTACT_INTENTS.some((i) => i.value === wanted)) setIntent(wanted);
-  }, []);
+    const graduate = alumni[query.get("alumni") ?? ""];
+    if (graduate) {
+      setIntent("hire");
+      if (messageRef.current && !messageRef.current.value) {
+        messageRef.current.value = `I'd like to talk about working with ${graduate}, a Gamr Lab graduate.`;
+      }
+    }
+  }, [alumni]);
 
   return (
     <form className="flex flex-wrap gap-5" method="post" action="/api/enquiry" onSubmit={onSubmit} onFocus={prefetch} noValidate>
@@ -51,7 +66,15 @@ export function ContactForm() {
         <input className={CONTROL} id="c5" name="company" type="text" autoComplete="organization" {...invalid("c5", e.company)} />
       </Field>
       <Field id="c6" label="Message" basis={FULL} error={e.message}>
-        <textarea className={`${CONTROL} [resize:vertical]`} id="c6" name="message" rows={5} required {...invalid("c6", e.message)} />
+        <textarea
+          ref={messageRef}
+          className={`${CONTROL} [resize:vertical]`}
+          id="c6"
+          name="message"
+          rows={5}
+          required
+          {...invalid("c6", e.message)}
+        />
       </Field>
       <Consent id="c7" error={e.consent} />
       {state.status === "success" && (
