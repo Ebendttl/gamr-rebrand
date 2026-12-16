@@ -1,7 +1,7 @@
 /**
- * Review screenshots for the home carousel (all slides) and the pages that have no reference mockup, at
- * 360, 390, 430, 768 and 1440 px. Also checks, on phones, that each slide's headline, copy and first button sit
- * within the first screen and that the carousel controls don't overlap the text.
+ * Review screenshots for the home hero (reel held on one frame) and the pages that have no reference mockup, at
+ * 360, 390, 430, 768 and 1440 px. Also checks, on phones, that the hero's headline, copy and first button sit
+ * within the first screen and that the chapter strip doesn't overlap the text.
  *
  * Usage: pnpm build && pnpm start   (in another terminal)
  *        pnpm review-shots          BASE_URL defaults to http://localhost:3000
@@ -33,6 +33,9 @@ const PAGES = [
   "/this-page-does-not-exist",
 ];
 
+/** Reel frame used for the hero screenshots: the cosplayer mid-match. */
+const REEL_FRAME_S = 1.4;
+
 const FREEZE = "*, *::before, *::after { transition: none !important; animation: none !important; }";
 
 type Rect = { top: number; bottom: number; left: number; right: number };
@@ -42,8 +45,8 @@ async function main() {
   mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
   const report: string[] = [
-    "| Viewport | Slide | Bottom of first button | Screen height | Fits first screen | Controls clear of text |",
-    "|---|---|---|---|---|---|",
+    "| Viewport | Bottom of first button | Screen height | Fits first screen | Strip clear of text |",
+    "|---|---|---|---|---|",
   ];
   let failed = false;
 
@@ -52,37 +55,36 @@ async function main() {
     const page = await context.newPage();
     await page.goto(BASE_URL + "/", { waitUntil: "load" });
     await page.addStyleTag({ content: FREEZE });
-    const dots = page.getByRole("group", { name: "Choose a slide" }).getByRole("button");
-    const count = await dots.count();
-    for (let i = 0; i < count; i++) {
-      await dots.nth(i).click();
-      // Leave focus off the controls so the screenshot shows them as a visitor first sees them.
-      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-      await page.mouse.move(0, 0);
-      await page.waitForFunction(() =>
-        Array.from(document.querySelectorAll<HTMLImageElement>('[aria-roledescription="carousel"] img')).every((img) => img.complete),
-      );
-      await page.waitForTimeout(150);
-      // Passed as a string: tsx's keepNames helpers don't exist inside the page.
-      const m = (await page.evaluate(`(() => {
-        const box = (el) => { const b = el.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right }; };
-        const slide = document.querySelectorAll('[aria-roledescription="slide"]')[${i}];
-        const content = slide.querySelector("[data-slide-content]");
-        const parts = [content.querySelector("h1, h2"), content.querySelector("p"), content.querySelector("a")].map(box);
-        const controls = box(document.querySelector('[aria-label="Choose a slide"]').parentElement.parentElement);
-        return { parts, controls, firstButtonBottom: parts[2].bottom, height: window.innerHeight };
-      })()`)) as { parts: Rect[]; controls: Rect; firstButtonBottom: number; height: number };
-      const fits = m.firstButtonBottom <= m.height;
-      const clear = !m.parts.some((p) => overlaps(p, m.controls));
-      const isPhone = vp.width < 761;
-      if (isPhone && (!fits || !clear)) failed = true;
-      if (!clear) failed = true;
-      report.push(
-        `| ${vp.label} | ${i + 1} | ${Math.round(m.firstButtonBottom)}px | ${m.height}px | ${fits ? "yes" : isPhone ? "NO" : "no (desktop)"} | ${clear ? "yes" : "NO"} |`,
-      );
-      if (vp !== SMALL_PHONE) {
-        await page.screenshot({ path: path.join(OUT, `home-carousel-slide${i + 1}-${vp.label}.png`) });
-      }
+    // Hold the reel on a fixed frame so every run screenshots the same picture.
+    await page.waitForFunction(() => Array.from(document.querySelectorAll<HTMLImageElement>("section:has([data-hero-content]) img")).every((img) => img.complete));
+    await page.evaluate(`(async () => {
+      const v = document.querySelector("section:has([data-hero-content]) video");
+      if (!v) return;
+      v.pause();
+      v.preload = "auto";
+      await new Promise((r) => { v.addEventListener("seeked", r, { once: true }); v.currentTime = ${REEL_FRAME_S}; });
+      v.style.opacity = "1";
+    })()`);
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(150);
+    // Passed as a string: tsx's keepNames helpers don't exist inside the page.
+    const m = (await page.evaluate(`(() => {
+      const box = (el) => { const b = el.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right }; };
+      const content = document.querySelector("[data-hero-content]");
+      const parts = [content.querySelector("h1"), content.querySelector("p"), content.querySelector("a")].map(box);
+      const controls = box(document.querySelector("[data-hero-strip]"));
+      return { parts, controls, firstButtonBottom: parts[2].bottom, height: window.innerHeight };
+    })()`)) as { parts: Rect[]; controls: Rect; firstButtonBottom: number; height: number };
+    const fits = m.firstButtonBottom <= m.height;
+    const clear = !m.parts.some((p) => overlaps(p, m.controls));
+    const isPhone = vp.width < 761;
+    if (isPhone && (!fits || !clear)) failed = true;
+    if (!clear) failed = true;
+    report.push(
+      `| ${vp.label} | ${Math.round(m.firstButtonBottom)}px | ${m.height}px | ${fits ? "yes" : isPhone ? "NO" : "no (desktop)"} | ${clear ? "yes" : "NO"} |`,
+    );
+    if (vp !== SMALL_PHONE) {
+      await page.screenshot({ path: path.join(OUT, `home-hero-${vp.label}.png`) });
     }
     await context.close();
   }
@@ -102,10 +104,10 @@ async function main() {
   }
 
   await browser.close();
-  writeFileSync(path.join(OUT, "carousel-fit.md"), report.join("\n") + "\n");
+  writeFileSync(path.join(OUT, "hero-fit.md"), report.join("\n") + "\n");
   console.log(report.join("\n"));
   if (failed) {
-    console.error("\nCarousel text does not fit the first screen, or the controls overlap it.");
+    console.error("\nHero text does not fit the first screen, or the chapter strip overlaps it.");
     process.exit(1);
   }
 }

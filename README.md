@@ -67,7 +67,7 @@ Screenshots, diff images and `results.md` are written to `visual-diffs/` (git-ig
 ## Project layout
 
 - `app/`: one folder per route; metadata, sitemap, robots, icons and the OG image live here too.
-- `components/`: shared UI (Header, Footer, Section, Button, Card, Timeline, marquees, carousels, forms…). Only `MobileMenu`, `HeroCarousel`, `Carousel`, `HeroVideo`, `InsightsGrid` and the forms run on the client.
+- `components/`: shared UI (Header, Footer, Section, Button, Card, Timeline, marquees, carousels, forms…). Only `MobileMenu`, `HomeHero`, `Carousel`, `HeroVideo`, `InsightsGrid` and the forms run on the client.
 - `lib/`: design data (`nav.ts`, `images.ts`, `stories.ts`, `enquiry.ts`), site constants and helpers. Insights stories (cards and `/insights/[slug]` pages) all come from `lib/stories.ts`.
 - `public/assets/`: images, logos and video (high-resolution originals where available; `next/image` serves AVIF/WebP).
 - Design tokens are in `app/globals.css` (`@theme`). Tailwind's preflight is intentionally not loaded: the mockup relies on browser defaults, and matching them keeps the clone pixel-exact.
