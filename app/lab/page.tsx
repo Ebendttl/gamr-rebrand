@@ -18,6 +18,7 @@ import { RowList, type Row } from "@/components/RowList";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Stat } from "@/components/Stat";
+import { TextLink } from "@/components/TextLink";
 import { img } from "@/lib/images";
 import { LAB_TRAINED_SOURCE } from "@/src/config/stats";
 
@@ -116,6 +117,37 @@ const DEMO_DAY_PHOTOS = [
     position: "center 45%",
   },
 ];
+
+const LAB_HIGHLIGHTS = [
+  {
+    tag: "Cohort 2 · 1:06",
+    title: "Build Africa on Roblox",
+    description: "Participants and mentors share what the second cohort of Build Africa on Roblox built at Gamr Lab.",
+    src: "/assets/video/baor-2nd-cohort.mp4",
+    poster: "/assets/video/baor-2nd-cohort-poster.jpg",
+    label: "Build Africa on Roblox second cohort recap video with sound",
+    cta: { label: "Join the Lab waitlist →", href: "/contact?intent=lab" },
+  },
+  {
+    tag: "Lab visit · 1:00",
+    title: "U.S. Consulate at Gamr Lab",
+    description: "Highlights from the U.S. Consulate visit to Gamr Lab: workstations, student game demos and training programmes.",
+    src: "/assets/video/us-consulate-visit.mp4",
+    poster: "/assets/video/us-consulate-visit-poster.jpg",
+    label: "U.S. Consulate visit to Gamr Lab video with sound",
+    cta: { label: "Partner with the Lab →", href: "/lab#partner" },
+  },
+];
+
+function RecapVideo({ src, poster, label, className = "" }: { src: string; poster: string; label: string; className?: string }) {
+  return (
+    <div className={`aspect-[9/16] overflow-hidden bg-black ${className}`}>
+      <video controls playsInline preload="none" poster={poster} aria-label={label} className="block h-full w-full object-cover">
+        <source src={src} type="video/mp4" />
+      </video>
+    </div>
+  );
+}
 
 function FeatureCard({ icon, title, text }: Feature) {
   return (
@@ -226,18 +258,12 @@ export default function LabPage() {
         />
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
           <figure className="m-0 flex w-full max-w-[320px] flex-col gap-3">
-            <div className="aspect-[9/16] overflow-hidden border border-line bg-black">
-              <video
-                controls
-                playsInline
-                preload="none"
-                poster="/assets/video/baor-demo-day-poster.jpg"
-                aria-label="Build Africa on Roblox Demo Day recap video with audio"
-                className="block h-full w-full object-cover"
-              >
-                <source src="/assets/video/baor-demo-day.mp4" type="video/mp4" />
-              </video>
-            </div>
+            <RecapVideo
+              src="/assets/video/baor-demo-day.mp4"
+              poster="/assets/video/baor-demo-day-poster.jpg"
+              label="Build Africa on Roblox Demo Day recap video with audio"
+              className="border border-line"
+            />
             <figcaption>
               <Mono size={10}>Demo Day recap · Play with sound (1:35)</Mono>
             </figcaption>
@@ -261,7 +287,34 @@ export default function LabPage() {
         </div>
       </Section>
 
-      <Section tone="alt">
+      <Section tone="alt" id="highlights">
+        <SectionHeading
+          eyebrow="Cohorts & visits"
+          title="More from the Lab."
+          lead="Cohort reflections and visitors seeing what young developers are building."
+        />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {LAB_HIGHLIGHTS.map((item) => (
+            <article key={item.title} className="flex flex-col border border-line bg-surface md:flex-row">
+              <div className="w-full flex-none border-b border-line md:w-[215px] md:border-r md:border-b-0">
+                <RecapVideo src={item.src} poster={item.poster} label={item.label} />
+              </div>
+              <div className="flex flex-1 flex-col gap-4 p-7">
+                <Mono size={10} tone="blue">
+                  {item.tag}
+                </Mono>
+                <CardTitle size={26}>{item.title}</CardTitle>
+                <p className="m-0 max-w-[360px] text-[15px] leading-[1.6] text-muted">{item.description}</p>
+                <div className="mt-auto pt-2">
+                  <TextLink href={item.cta.href}>{item.cta.label}</TextLink>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section>
         <SectionHeading eyebrow="Skills and pathways" title="What you learn to do." />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
           {SKILLS.map((f) => (
@@ -270,7 +323,7 @@ export default function LabPage() {
         </div>
       </Section>
 
-      <Section id="talent">
+      <Section tone="alt" id="talent">
         <SectionHeading eyebrow="Talent" title="The alumni library." lead="Graduates, their skills and what they’ve built." />
         <AlumniGrid />
         <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
@@ -281,7 +334,7 @@ export default function LabPage() {
         </div>
       </Section>
 
-      <Section tone="alt" id="partner">
+      <Section id="partner">
         <SectionHeading eyebrow="Work with the Lab" title="Partner with us." />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {PARTNERSHIPS.map((f) => (
