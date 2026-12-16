@@ -18,6 +18,7 @@ import { RowList, type Row } from "@/components/RowList";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Stat } from "@/components/Stat";
+import { TextLink } from "@/components/TextLink";
 import { img } from "@/lib/images";
 import { LAB_TRAINED_SOURCE } from "@/src/config/stats";
 
@@ -89,6 +90,64 @@ const PARTNERSHIPS: Feature[] = [
   { icon: "institution", title: "Host a programme", text: "Bring a Lab programme to your institution." },
   { icon: "search", title: "Hire talent", text: "Meet graduates who have built and shipped work." },
 ];
+
+const DEMO_DAY_PHOTOS = [
+  {
+    src: img.baorPitch,
+    alt: "Presenter speaking on a microphone during Build Africa on Roblox Demo Day in front of glowing gaming PCs and the Gamr Studios wall sign",
+    caption: "Live project pitches at the Lab",
+    position: "center 25%",
+  },
+  {
+    src: img.baorAfrodrive,
+    alt: "Graduate presenting the AfroDrive Roblox build on the main screen during Demo Day",
+    caption: "Presenting AfroDrive in Roblox Studio",
+    position: "center 32%",
+  },
+  {
+    src: img.baorBuild,
+    alt: "Build Africa on Roblox developer working in Roblox Studio on a laptop at a Lab workstation",
+    caption: "Building inside Roblox Studio",
+    position: "center 25%",
+  },
+  {
+    src: img.baorCohort,
+    alt: "Build Africa on Roblox Demo Day cohort and team gathered in front of the Demo Day screen at Gamr Studios",
+    caption: "Demo Day cohort at Gamr Lab",
+    position: "center 45%",
+  },
+];
+
+const LAB_HIGHLIGHTS = [
+  {
+    tag: "Cohort 2 · 1:06",
+    title: "Build Africa on Roblox",
+    description: "Participants and mentors share what the second cohort of Build Africa on Roblox built at Gamr Lab.",
+    src: "/assets/video/baor-2nd-cohort.mp4",
+    poster: "/assets/video/baor-2nd-cohort-poster.jpg",
+    label: "Build Africa on Roblox second cohort recap video with sound",
+    cta: { label: "Join the Lab waitlist →", href: "/contact?intent=lab" },
+  },
+  {
+    tag: "Lab visit · 1:00",
+    title: "U.S. Consulate at Gamr Lab",
+    description: "Highlights from the U.S. Consulate visit to Gamr Lab: workstations, student game demos and training programmes.",
+    src: "/assets/video/us-consulate-visit.mp4",
+    poster: "/assets/video/us-consulate-visit-poster.jpg",
+    label: "U.S. Consulate visit to Gamr Lab video with sound",
+    cta: { label: "Partner with the Lab →", href: "/lab#partner" },
+  },
+];
+
+function RecapVideo({ src, poster, label, className = "" }: { src: string; poster: string; label: string; className?: string }) {
+  return (
+    <div className={`aspect-[9/16] overflow-hidden bg-black ${className}`}>
+      <video controls playsInline preload="none" poster={poster} aria-label={label} className="block h-full w-full object-cover">
+        <source src={src} type="video/mp4" />
+      </video>
+    </div>
+  );
+}
 
 function FeatureCard({ icon, title, text }: Feature) {
   return (
@@ -188,6 +247,70 @@ export default function LabPage() {
               <Mono size={10}>Gamr Studios · Build Africa on Roblox</Mono>
             </figcaption>
           </figure>
+        </div>
+      </Section>
+
+      <Section id="demo-day">
+        <SectionHeading
+          eyebrow="Demo Day"
+          title="Inside Build Africa on Roblox."
+          lead="Participants pitch playable builds, share live demos and receive certificates at Gamr Lab."
+        />
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
+          <figure className="m-0 flex w-full max-w-[320px] flex-col gap-3">
+            <RecapVideo
+              src="/assets/video/baor-demo-day.mp4"
+              poster="/assets/video/baor-demo-day-poster.jpg"
+              label="Build Africa on Roblox Demo Day recap video with audio"
+              className="border border-line"
+            />
+            <figcaption>
+              <Mono size={10}>Demo Day recap · Play with sound (1:35)</Mono>
+            </figcaption>
+          </figure>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {DEMO_DAY_PHOTOS.map((photo) => (
+              <figure key={photo.caption} className="m-0 flex flex-col border border-line bg-surface">
+                <ImageBlock
+                  src={photo.src}
+                  alt={photo.alt}
+                  sizes="(min-width: 1025px) 28vw, (min-width: 761px) 45vw, 100vw"
+                  className="border-b border-line md:h-[255px]"
+                  position={photo.position}
+                />
+                <figcaption className="px-3.5 py-3">
+                  <Mono size={10}>{photo.caption}</Mono>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="alt" id="highlights">
+        <SectionHeading
+          eyebrow="Cohorts & visits"
+          title="More from the Lab."
+          lead="Cohort reflections and visitors seeing what young developers are building."
+        />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {LAB_HIGHLIGHTS.map((item) => (
+            <article key={item.title} className="flex flex-col border border-line bg-surface md:flex-row">
+              <div className="w-full flex-none border-b border-line md:w-[215px] md:border-r md:border-b-0">
+                <RecapVideo src={item.src} poster={item.poster} label={item.label} />
+              </div>
+              <div className="flex flex-1 flex-col gap-4 p-7">
+                <Mono size={10} tone="blue">
+                  {item.tag}
+                </Mono>
+                <CardTitle size={26}>{item.title}</CardTitle>
+                <p className="m-0 max-w-[360px] text-[15px] leading-[1.6] text-muted">{item.description}</p>
+                <div className="mt-auto pt-2">
+                  <TextLink href={item.cta.href}>{item.cta.label}</TextLink>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </Section>
 

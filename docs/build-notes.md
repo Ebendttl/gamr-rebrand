@@ -28,7 +28,10 @@ Link rewrites: "Start Your Pitch" → `/publishing/pitch` (multi-step pitch form
 ## Pages and sections (in order)
 
 ### Home `/`
-1. Hero carousel (review fixes, replaces the mockup's hero + video): 4 full-bleed slides (Games, Publishing, Gamr Lab, For Brands · Esports), each with eyebrow, H1-style headline, one line of copy and two CTAs; arrows, dots, swipe, arrow keys, pause/play, 6 s autoplay (none under reduced motion). The Build Africa on Roblox video moved to `/lab#programmes`.
+1. Video hero (`HomeHero`, replaces the 4-slide carousel): one message ("Games from Africa. Played everywhere.") over a 13 s muted reel of players, cosplay, gameplay and crowds, plus a chapter strip (01 Games … 04 For Brands, desktop only) standing in for the old slides 2–4, and a pause/play button. Poster paints first (art-directed 16:9 / 9:16); the reel fades in once playing; it never starts under reduced motion or Save-Data. Copy wipes in; the H1 uses a clip-path reveal, not a fade, so LCP isn't delayed.
+   - Reel: `public/assets/video/gamr-hero-reel.mp4` (1920×1080, ~5 MB) and `gamr-hero-reel-mobile.mp4` (720×1280, ~2.3 MB, served by `<source media="(orientation: portrait)">`), recut by `scripts/hero-reel.py` from gamr.africa's homepage intro video and the Carven activation film (Gamr's managed-services work). Shots avoid sponsor branding (Pepsi, Red Bull, Spotify, Ballantine's, BetKing etc.); keep it that way when recutting.
+   - Not used, and why: the BAOR / U.S. Consulate clips are portrait phone footage with burned-in captions; the Lab launch film is bright, talking-head and watermarked.
+   - `pnpm review-shots` holds the reel on one frame and checks the first-screen fit at every viewport.
 2. Trusted by industry leaders: label + LogoMarquee (9 logos, no captions, optical heights ~28 px desktop / 22 px mobile, 38 s).
 3. "One company — How we work.": SectionHeading + 4 cards (`rg4`) with icon, mono tag, H3, copy, text link.
 4. QuoteBlock (bg-alt): Eniola Edun quote.

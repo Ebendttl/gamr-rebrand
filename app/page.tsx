@@ -7,7 +7,7 @@ import { CardTitle } from "@/components/CardTitle";
 import { DoorPanel } from "@/components/DoorPanel";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Body, H2 } from "@/components/Heading";
-import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
+import { HomeHero, type HeroChapter } from "@/components/HomeHero";
 import { Icon, type IconName } from "@/components/Icon";
 import { IconBox } from "@/components/IconBox";
 import { ImageBlock } from "@/components/ImageBlock";
@@ -36,53 +36,20 @@ const LOGOS: Logo[] = [
   { name: "Golden Penny", src: "/assets/logos/goldenpenny-white.png", width: 61, height: 96 },
 ];
 
-const SLIDES: HeroSlide[] = [
-  {
-    name: "Games",
-    eyebrow: "Gamr Games & Publishing",
-    line1: "Games from Africa.",
-    line2: "Played everywhere.",
-    copy: "Gamr creates original games and selectively partners with African studios to fund, finish, launch and grow distinctive titles.",
-    primary: { label: "Explore Our Games", href: "/games" },
-    secondary: { label: "Pitch a Game", href: "/publishing#pitch" },
-    src: img.afro,
-    position: "70% center",
-    imageLabel: "Illustration",
-  },
-  {
-    name: "Publishing",
-    eyebrow: "Publishing",
-    line1: "Built in Africa.",
-    line2: "Ready for the world.",
-    copy: "Gamr helps African studios fund, finish, launch and grow their games.",
-    primary: { label: "Pitch a Game", href: "/publishing#pitch" },
-    secondary: { label: "Our Criteria", href: "/publishing#criteria" },
-    src: img.crossroads,
-    position: "65% center",
-    imageLabel: "Concept illustration",
-  },
-  {
-    name: "Gamr Lab",
-    eyebrow: "Gamr Lab",
-    line1: "Turn players",
-    line2: "into builders.",
-    copy: "Practical programmes that take people from playing games to building them.",
-    primary: { label: "Explore Programmes", href: "/lab#programmes" },
-    secondary: { label: "Partner With the Lab", href: "/lab#partner" },
-    src: img.labDesk,
-    position: "62% 45%",
-  },
-  {
-    name: "For Brands · Esports",
-    eyebrow: "For Brands · Esports",
-    line1: "Help your brand",
-    line2: "belong in gaming.",
-    copy: "Strategy, playable experiences, creators, esports and live activation.",
-    primary: { label: "Brief Us", href: "/for-brands#brief" },
-    secondary: { label: "View Case Studies", href: "/for-brands#work" },
-    src: img.esports,
-    position: "55% 45%",
-  },
+const HERO = {
+  eyebrow: "Gamr Games & Publishing",
+  line1: "Games from Africa.",
+  line2: "Played everywhere.",
+  copy: "Gamr creates original games and selectively partners with African studios to fund, finish, launch and grow distinctive titles.",
+  primary: { label: "Explore Our Games", href: "/games" },
+  secondary: { label: "Pitch a Game", href: "/publishing#pitch" },
+};
+
+const CHAPTERS: HeroChapter[] = [
+  { name: "Games", text: "Original games, built in Africa", href: "/games" },
+  { name: "Publishing", text: "Fund, finish, launch, grow", href: "/publishing" },
+  { name: "Lab", text: "Turn players into builders", href: "/lab" },
+  { name: "For Brands", text: "Belong in gaming", href: "/for-brands" },
 ];
 
 const PARTS: { icon: IconName; tag: string; title: string; text: string; link: string; href: string }[] = [
@@ -206,7 +173,7 @@ export const metadata = {
 export default function HomePage() {
   return (
     <PageShell active="home">
-      <HeroCarousel slides={SLIDES} label="Gamr highlights" />
+      <HomeHero {...HERO} chapters={CHAPTERS} />
 
       <section className="border-t border-line bg-black" aria-label="Trusted by industry leaders">
         <div className="mx-auto box-border flex max-w-[1280px] flex-wrap items-center gap-x-12 gap-y-6 px-[clamp(20px,5cqw,80px)] py-10">
